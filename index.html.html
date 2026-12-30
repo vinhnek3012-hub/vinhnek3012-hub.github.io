@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TỦ 300 NGĂN — Không Gian Chống Thối Não & Nghiên Cứu Tri Thức</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Barlow Condensed (Display), Be Vietnam Pro (UI), Lora (Academic Serif Reading) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            serif: ['"Lora"', 'Georgia', 'serif'],
+          },
+          colors: {
+            espresso: '#120e0b',
+            cream: '#f5efe6',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #120e0b;
+      color: #f5efe6;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #120e0b;
+      color: #f5efe6;
+      background-image: radial-gradient(circle at 50% 0%, rgba(92, 56, 32, 0.16) 0%, rgba(18, 14, 11, 0) 60%);
+    }
+
+    .font-display {
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .font-essay {
+      font-family: 'Lora', Georgia, serif;
+    }
+
+    /* Realistic Walnut Wooden Cabinet Frame */
+    .cabinet-outer {
+      background: linear-gradient(180deg, #5d381e 0%, #442715 12%, #362011 50%, #2a180c 100%);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.78),
+        inset 0 2px 1px rgba(255, 224, 190, 0.25),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 210, 170, 0.12);
+    }
+
+    .cabinet-ledge {
+      background: linear-gradient(180deg, #6e4427 0%, #4a2c18 65%, #2e1a0e 100%);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1px rgba(255, 230, 200, 0.3);
+    }
+
+    .cabinet-recess {
+      background: #160e09;
+      box-shadow: inset 0 6px 22px rgba(0, 0, 0, 0.88);
+    }
+
+    /* 25-column Cabinet Grid on Desktop */
+    .cabinet-grid {
+      display: grid;
+      grid-template-columns: repeat(25, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    @media (max-width: 1180px) {
+      .cabinet-grid {
+        grid-template-columns: repeat(15, minmax(0, 1fr));
+        gap: 5px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cabinet-grid {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        gap: 5px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cabinet-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 6px;
+      }
+    }
+
+    /* Individual Drawer Styling */
+    .drawer-cell {
+      position: relative;
+      aspect-ratio: 1 / 1.06;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #352318 0%, #24170f 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 225, 195, 0.14),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.55),
+        0 2px 4px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, opacity 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .drawer-cell:hover {
+      transform: translateY(-2px) scale(1.05);
+      z-index: 10;
+      box-shadow:
+        0 8px 16px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .drawer-cell.is-dimmed {
+      opacity: 0.16;
+      filter: grayscale(0.75);
+      pointer-events: none;
+    }
+
+    .drawer-cell.is-next {
+      border: 2px solid #f5efe6;
+      background: linear-gradient(180deg, #523928 0%, #362418 100%);
+      box-shadow:
+        0 0 16px rgba(245, 239, 230, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      animation: pulseNext 2.2s infinite ease-in-out;
+      z-index: 5;
+    }
+
+    @keyframes pulseNext {
+      0%, 100% { box-shadow: 0 0 10px rgba(245, 239, 230, 0.35); }
+      50% { box-shadow: 0 0 20px rgba(245, 239, 230, 0.72); }
+    }
+
+    /* Metallic Brass Drawer Handle */
+    .drawer-handle {
+      width: 34%;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8b6b4a 0%, #e5c69b 50%, #7a5c3d 100%);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    }
+
+    .drawer-cell.is-opened .drawer-handle {
+      background: linear-gradient(90deg, rgba(0,0,0,0.35), rgba(255,255,255,0.55), rgba(0,0,0,0.35));
+    }
+
+    /* Stat Highlight inside Essay */
+    .stat-hl {
+      background: rgba(245, 197, 66, 0.14);
+      color: #fde68a;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #120e0b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3d281b;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5c3c28;
+    }
+
+    .poster-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .poster-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.65);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-cream">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-5 right-5 z-[60] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Main Wrapper -->
+  <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+
+    <!-- ==================== SECTION 1: TỦ 300 NGĂN ==================== -->
+    <section id="cabinet-section" class="space-y-6">
+
+      <!-- Top Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2.5">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>CHỐNG THỐI NÃO • NGHIÊN CỨU CHUẨN NGUỒN</span>
+            <span class="text-amber-500/60">|</span>
+            <span id="streak-badge" class="text-cream">Chuỗi: 1 ngày</span>
+          </div>
+          <h1 class="font-display text-5xl sm:text-6xl font-extrabold uppercase tracking-wide text-cream leading-none">
+            TỦ 300 NGĂN
+          </h1>
+        </div>
+
+        <div class="text-left md:text-right space-y-1">
+          <p id="progress-text" class="text-sm sm:text-base text-cream/90 font-medium">
+            Đã đọc 14 trên 300. 1 ngăn đang chờ bạn kéo ra.
+          </p>
+          <p id="curated-count-text" class="text-xs text-[#b8a99a]">
+            Đang lưu trữ 20 bài tiểu luận chuẩn nguồn học thuật (có số liệu & tài liệu tham khảo).
+          </p>
+        </div>
+      </div>
+
+      <!-- Multicolor Progress Bar -->
+      <div class="w-full h-2.5 rounded-full bg-[#241b15] overflow-hidden flex border border-white/5" id="multicolor-progress"></div>
+
+      <!-- Search + Action Controls -->
+      <div class="space-y-2">
+        <label for="search-input" class="block text-xs font-medium text-[#b8a99a]">
+          Tìm theo tiêu đề, từ khóa, tên tác giả trích dẫn hoặc quốc gia/tỉnh thành
+        </label>
+        <div class="flex flex-col lg:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-[#8c7b6b] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Ví dụ: thối não, Nguyen, Kahneman, Venice, Sơn Đoòng, Transformer..."
+              class="w-full pl-11 pr-10 py-3 rounded-xl bg-[#1a1410] border border-[#382a20] text-sm text-cream placeholder-[#7a6a5c] focus:outline-none focus:border-amber-400/60 transition"
+            />
+            <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#8c7b6b] hover:text-cream">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <button
+              id="btn-location-map"
+              onclick="toggleLocationBar()"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium bg-[#1f1813] hover:bg-[#2c2119] border border-[#3d2e22] text-cream/90 transition"
+            >
+              <i data-lucide="globe-2" class="w-4 h-4 text-[#c85a32]"></i>
+              <span>Quốc gia / Địa danh</span>
+            </button>
+
+            <button
+              onclick="openImportModal(null)"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 transition"
+            >
+              <i data-lucide="plus-circle" class="w-4 h-4 text-amber-400"></i>
+              <span>Nạp ngăn mới</span>
+            </button>
+
+            <button
+              id="btn-unlock-all"
+              onclick="toggleUnlockAll()"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-[#1f1813] hover:bg-[#2c2119] border border-[#4a3728] text-cream transition"
+            >
+              <i data-lucide="unlock" class="w-4 h-4 text-amber-400"></i>
+              <span id="unlock-all-label">Mở khoá cả tủ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Pills Row -->
+      <div id="filter-pills" class="flex flex-wrap items-center gap-2"></div>
+
+      <!-- Location Scroller Bar -->
+      <div id="location-bar" class="hidden rounded-2xl bg-[#1a130e] border border-[#3d291c] p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
+            <span class="text-xs font-semibold uppercase tracking-wider text-cream/90">
+              Thanh cuộn Quốc gia & Tỉnh/Thành phố
+            </span>
+            <span id="active-location-badge" class="hidden px-2 py-0.5 rounded-md text-[11px] bg-amber-500/20 text-amber-300 font-medium"></span>
+          </div>
+          <div class="relative sm:w-64">
+            <i data-lucide="compass" class="w-3.5 h-3.5 text-[#8c7b6b] absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input
+              id="location-search-input"
+              type="text"
+              placeholder="Lọc nhanh (VD: Việt Nam, Nhật Bản, Venice...)"
+              class="w-full pl-8 pr-3 py-1.5 rounded-lg bg-[#120e0b] border border-[#382a20] text-xs text-cream placeholder-[#7a6a5c] focus:outline-none focus:border-amber-400/60"
+            />
+          </div>
+        </div>
+        <div id="location-chips" class="flex items-center gap-2 overflow-x-auto pb-1.5"></div>
+      </div>
+
+      <!-- WOODEN CABINET (300 DRAWERS) -->
+      <div class="pt-1">
+        <div class="cabinet-ledge h-3.5 rounded-t-xl mx-0.5"></div>
+        <div class="cabinet-outer rounded-b-2xl p-2.5 sm:p-4">
+          <div class="cabinet-recess rounded-xl p-2 sm:p-3">
+            <div id="cabinet-grid" class="cabinet-grid"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== SECTION 2: 12 CHỦ ĐỀ, MỖI CHỦ ĐỀ MỘT THẾ GIỚI ==================== -->
+    <section id="topics-section" class="space-y-7 pt-4">
+      <div class="space-y-2">
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-wide text-cream leading-none">
+          12 CHỦ ĐỀ, MỖI CHỦ ĐỀ MỘT THẾ GIỚI
+        </h2>
+        <p class="text-sm sm:text-base text-[#b8a99a] max-w-2xl">
+          Ngăn nào chứa chủ đề nào thì tủ giữ kín. Chọn một ô để xem những ngăn bạn đã tìm thấy.
+        </p>
+      </div>
+
+      <!-- 4-Column x 3-Row Editorial Poster Grid -->
+      <div id="topics-poster-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-8 pb-4 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#7a6a5c]">
+      <p>TỦ 300 NGĂN — Dữ liệu khoa học chuẩn nguồn, không bịa đặt số liệu.</p>
+      <button onclick="openResetConfirm()" class="hover:text-cream underline underline-offset-4 transition">
+        Đặt lại tủ về trạng thái mặc định (14 ngăn đầu đã mở)
+      </button>
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL 1: ĐỌC SÂU (ACADEMIC JOURNAL STYLE) ==================== -->
+  <div id="drawer-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
+    <div class="relative w-full max-w-3xl bg-[#18120e] border border-[#3d2b1f] rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+
+      <!-- Accent Bar -->
+      <div id="modal-accent-bar" class="h-2 w-full bg-amber-500"></div>
+
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-7 py-4 border-b border-white/10 flex items-start justify-between gap-4 bg-[#1c1510]">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modal-drawer-num" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-white/10 text-cream">NGĂN #1</span>
+            <span id="modal-topic-badge" class="px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wide">CHỦ ĐỀ</span>
+            <span id="modal-location-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              <i data-lucide="map-pin" class="w-3 h-3"></i>
+              <span id="modal-location-text"></span>
+            </span>
+          </div>
+          <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-cream leading-tight">
+            Tiêu đề bài viết
+          </h3>
+        </div>
+
+        <button onclick="closeDrawerModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-cream/70 hover:text-cream transition shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Telemetry Bar -->
+      <div class="px-5 sm:px-7 py-2.5 bg-[#140f0c] border-b border-white/5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#b8a99a]">
+        <div class="flex items-center gap-4">
+          <span class="inline-flex items-center gap-1.5">
+            <i data-lucide="hourglass" class="w-3.5 h-3.5 text-emerald-400"></i>
+            Thời gian đọc sâu: <strong id="modal-timer" class="text-emerald-400 tabular-nums">00:00</strong>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="modal-edit-btn" onclick="editCurrentDrawer()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5 text-[#b8a99a] hover:text-cream transition text-xs font-medium">
+            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+            <span>Sửa / Nạp</span>
+          </button>
+          <button id="modal-like-btn" onclick="toggleLikeCurrent()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5 transition text-xs font-medium">
+            <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+            <span id="modal-like-text">Thích</span>
+          </button>
+          <button id="modal-read-btn" onclick="toggleReadCurrent()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 transition text-xs font-medium">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            <span id="modal-read-text">Đã đọc</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Reading Body -->
+      <div class="p-5 sm:p-8 overflow-y-auto flex-1 space-y-6">
+
+        <!-- STATE A: CURATED / POPULATED ESSAY VIEW -->
+        <div id="modal-essay-view" class="space-y-6">
+          <!-- Key Stat Callout -->
+          <div id="modal-stat-callout" class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-3">
+            <div class="p-2 rounded-lg bg-amber-500/20 text-amber-300 shrink-0 mt-0.5">
+              <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-widest text-amber-300 mb-0.5">Số liệu trọng tâm</div>
+              <p id="modal-key-stat" class="text-sm font-medium text-cream leading-snug"></p>
+            </div>
+          </div>
+
+          <!-- Academic Essay Paragraphs -->
+          <article id="modal-essay-body" class="font-essay text-[16px] sm:text-[17px] leading-[1.85] text-[#ede4d8] space-y-5 text-justify"></article>
+
+          <!-- Psychological Analysis Box (Dedicated for Crime / Tội phạm drawers) -->
+          <div id="modal-psych-box" class="hidden rounded-xl bg-rose-950/25 border border-rose-500/30 p-4 sm:p-5 space-y-2.5">
+            <div class="flex items-center gap-2 text-rose-300 border-b border-rose-500/20 pb-2">
+              <i data-lucide="brain" class="w-4 h-4 shrink-0"></i>
+              <h4 class="text-xs font-bold uppercase tracking-widest">PHÂN TÍCH DƯỚI GÓC NHÌN TÂM LÝ HỌC</h4>
+            </div>
+            <p id="modal-psych-body" class="font-essay text-[15px] sm:text-[16px] leading-[1.8] text-rose-100/90 text-justify"></p>
+          </div>
+
+          <!-- References Block -->
+          <div id="modal-references-box" class="rounded-xl bg-[#120d0a] border border-[#33241a] p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-white/5 pb-2.5">
+              <h4 class="text-xs font-bold uppercase tracking-widest text-amber-400 flex items-center gap-2">
+                <i data-lucide="book-marked" class="w-4 h-4"></i>
+                Tài liệu tham khảo
+              </h4>
+              <button onclick="copyReferences()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-[#c7b8a8] hover:text-cream transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Sao chép trích dẫn</span>
+              </button>
+            </div>
+            <ul id="modal-references-list" class="space-y-2.5 text-xs sm:text-[13px] text-[#c7b8a8] leading-relaxed list-disc pl-5"></ul>
+          </div>
+
+          <!-- Personal Reflection Notes -->
+          <div class="space-y-2 pt-2">
+            <div class="flex items-center justify-between">
+              <label for="modal-notes" class="text-xs font-bold uppercase tracking-widest text-[#b8a99a] flex items-center gap-1.5">
+                <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
+                Ghi chú phản tư cá nhân
+              </label>
+              <span id="note-save-status" class="text-[11px] text-emerald-400/80">Tự động lưu</span>
+            </div>
+            <textarea
+              id="modal-notes"
+              rows="3"
+              placeholder="Ghi lại góc nhìn phản biện của bạn hoặc cách áp dụng vào thực tế..."
+              class="w-full p-3.5 rounded-xl bg-[#110c09] border border-[#382a20] text-sm text-cream placeholder-[#6e5f52] focus:outline-none focus:border-amber-400/60 transition resize-y"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- STATE B: EMPTY ARCHIVE DRAWER (21..300 NOT YET POPULATED) -->
+        <div id="modal-empty-view" class="hidden py-8 text-center space-y-5">
+          <div class="w-16 h-16 rounded-2xl bg-[#241912] border border-[#4a3222] flex items-center justify-center mx-auto text-amber-400">
+            <i data-lucide="archive" class="w-8 h-8"></i>
+          </div>
+          <div class="space-y-2 max-w-md mx-auto">
+            <h4 class="font-display text-2xl font-bold text-cream uppercase">Ngăn lưu trữ đang chờ nạp tư liệu chuẩn nguồn</h4>
+            <p class="text-sm text-[#b8a99a] leading-relaxed">
+              Để đảm bảo 100% tính chính xác học thuật và không sinh số liệu bịa đặt, ngăn này hiện đang để trống. Bạn có thể tự viết bài nghiên cứu chuẩn nguồn hoặc nạp nhanh bằng mã JSON.
+            </p>
+          </div>
+          <button onclick="openImportModal(currentModalDrawerId)" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-espresso font-semibold text-sm transition shadow-lg">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>+ Viết / Nạp bài nghiên cứu vào ngăn này</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 sm:px-7 py-3.5 bg-[#140f0c] border-t border-white/10 flex items-center justify-between">
+        <button onclick="navigateDrawer(-1)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-cream transition">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          <span>Ngăn trước</span>
+        </button>
+        <span class="text-xs text-[#8c7b6b] hidden sm:inline">Nhấn ESC để đóng ngăn kéo</span>
+        <button onclick="navigateDrawer(1)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-cream transition">
+          <span>Ngăn kế tiếp</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: VIẾT / NẠP BÀI NGHIÊN CỨU (FORM & JSON) ==================== -->
+  <div id="import-modal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-[#18120e] border border-[#3d2b1f] rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 bg-[#1c1510] border-b border-white/10 flex items-center justify-between">
+        <h3 class="font-display text-2xl font-bold text-cream uppercase">Nạp tư liệu nghiên cứu chuẩn nguồn</h3>
+        <button onclick="closeImportModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-cream/70 hover:text-cream transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Mode Tabs -->
+      <div class="px-6 pt-4 flex gap-2 border-b border-white/5 pb-3">
+        <button id="import-tab-form" onclick="switchImportTab('form')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/40 transition">
+          Nhập tay từng ngăn
+        </button>
+        <button id="import-tab-json" onclick="switchImportTab('json')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-[#b8a99a] border border-white/10 hover:text-cream transition">
+          Dán JSON hàng loạt
+        </button>
+      </div>
+
+      <!-- Tab 1: Manual Form -->
+      <form id="manual-import-form" class="p-6 overflow-y-auto space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs text-[#b8a99a] mb-1">Số ngăn (1–300)</label>
+            <input type="number" id="imp-id" min="1" max="300" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#110c09] border border-[#382a20] text-cream focus:outline-none focus:border-amber-400" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-[#b8a99a] mb-1">Chủ đề</label>
+            <select id="imp-topic" class="w-full px-3.5 py-2.5 rounded-xl bg-[#110c09] border border-[#382a20] text-cream focus:outline-none focus:border-amber-400"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-[#b8a99a] mb-1">Tiêu đề bài nghiên cứu</label>
+            <input type="text" id="imp-title" required placeholder="VD: Tác động của ánh sáng xanh đến Melatonin" class="w-full px-3.5 py-2.5 rounded-xl bg-[#110c09] border border-[#382a20] text-cream focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#b8a99a] mb-1">Quốc gia / Địa danh (tùy chọn)</label>
+            <input type="text" id="imp-location" placeholder="VD: Việt Nam - Hà Nội, Nhật Bản..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#110c09] border border-[#382a20] text-cream focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-[#b8a99a] mb-1">Số liệu nổi bật (Key Stat Callout)</label>
+          <input type="text" id="imp-stat" placeholder="VD: Phân tích trên 98.299 người cho thấy r = -0,38 về khả năng chú ý." class="w-full px-3.5 py-2.5 rounded-xl bg-[#110c09] border border-[#382a20] text-cream focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-[#b8a99a] mb-1">Nội dung bài viết (viết thành 1–2 đoạn văn mạch lạc, ngăn cách đoạn bằng dòng trống)</label>
+          <textarea id="imp-body" rows="5" required placeholder="Bối cảnh & định nghĩa -> Số liệu thực tế -> Góc nhìn phản biện / giới hạn -> Kết luận thực tiễn..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#110c09] border border-[#382a20] text-cream focus:outline-none focus:border-amber-400"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs text-[#b8a99a] mb-1">Phân tích dưới góc nhìn tâm lý học (tùy chọn, dùng cho chủ đề Tội phạm)</label>
+          <textarea id="imp-psych" rows="3" placeholder="Phân tích cơ chế tâm lý đằng sau sự việc/tội danh..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#110c09] border border-[#382a20] text-cream focus:outline-none focus:border-amber-400"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs text-[#b8a99a] mb-1">Tài liệu tham khảo (mỗi nguồn một dòng, chuẩn APA / DOI)</label>
+          <textarea id="imp-refs" rows="3" required placeholder="Tác giả (Năm). Tên công trình. Tạp chí. DOI: ..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#110c09] border border-[#382a20] text-cream focus:outline-none focus:border-amber-400"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeImportModal()" class="px-4 py-2.5 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-cream">Hủy</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-espresso">Lưu vào ngăn tủ</button>
+        </div>
+      </form>
+
+      <!-- Tab 2: Bulk JSON Import -->
+      <div id="json-import-panel" class="hidden p-6 overflow-y-auto space-y-4 text-sm">
+        <p class="text-xs text-[#b8a99a] leading-relaxed">
+          Dán một mảng JSON các ngăn nghiên cứu vào ô bên dưới để nạp hàng loạt. Hỗ trợ cả trường <code class="text-amber-300">paragraphs</code> (mảng) lẫn <code class="text-amber-300">content</code> (chuỗi).
+        </p>
+        <textarea id="imp-json-text" rows="10" placeholder='[
+  {
+    "id": 33,
+    "topicId": "tech",
+    "title": "Tiêu đề bài viết",
+    "location": "Toàn cầu",
+    "keyStat": "Số liệu nổi bật...",
+    "paragraphs": ["Đoạn văn 1...", "Đoạn văn 2..."],
+    "psychologyAnalysis": "Phân tích tâm lý (tùy chọn)...",
+    "references": ["Tác giả (2026). Tên bài báo. Tạp chí."]
+  }
+]' class="w-full p-3.5 rounded-xl bg-[#110c09] border border-[#382a20] text-xs font-mono text-amber-200 focus:outline-none focus:border-amber-400"></textarea>
+        <div class="flex justify-end gap-2.5">
+          <button type="button" onclick="closeImportModal()" class="px-4 py-2.5 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-cream">Hủy</button>
+          <button type="button" onclick="executeJsonImport()" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-espresso">Nạp JSON vào tủ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Reset Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-[#1c1510] border border-[#3d2b1f] rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+      <h3 class="font-display text-2xl font-bold text-cream">Đặt lại Tủ 300 Ngăn?</h3>
+      <p class="text-sm text-[#b8a99a]">Toàn bộ tiến độ đọc, yêu thích, ghi chú và các ngăn bạn tự nạp sẽ quay về trạng thái mặc định (các bài có sẵn, 14 ngăn đầu đã mở).</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button onclick="closeResetConfirm()" class="px-4 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-cream">Hủy</button>
+        <button onclick="executeReset()" class="px-4 py-2 rounded-xl text-xs font-medium bg-red-600 hover:bg-red-500 text-white">Đặt lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 12 TOPICS DEFINITION & EDITORIAL SVG ILLUSTRATIONS
+    // =========================================================================
+    const TOPICS = [
+      {
+        id: 'crime',
+        name: 'Tội phạm',
+        shortName: 'Tội phạm',
+        color: '#2d3138',
+        textColor: '#f5efe6',
+        desc: 'Hồ sơ vụ án xác thực từ cơ quan chức năng kèm phân tích cơ chế tâm lý học đằng sau hành vi phạm tội.',
+        svg: `<svg viewBox="0 0 240 160" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" fill="#181c20"/>
+          <circle cx="120" cy="78" r="50" fill="#2d3138"/>
+          <path d="M90 118 Q120 40 150 118" fill="none" stroke="#e53935" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="120" cy="78" r="24" fill="none" stroke="#f5efe6" stroke-width="1.5" opacity="0.6"/>
+          <circle cx="120" cy="78" r="14" fill="none" stroke="#f5efe6" stroke-width="1.5" opacity="0.4"/>
+          <circle cx="120" cy="78" r="6" fill="none" stroke="#e53935" stroke-width="2"/>
+          <line x1="40" y1="35" x2="120" y2="78" stroke="#e53935" stroke-width="1.5" opacity="0.8"/>
+          <line x1="195" y1="45" x2="120" y2="78" stroke="#e53935" stroke-width="1.5" opacity="0.8"/>
+          <circle cx="40" cy="35" r="4" fill="#e53935"/>
+          <circle cx="195" cy="45" r="4" fill="#e53935"/>
+        </svg>`
+      },
+      {
+        id: 'behavior',
+        name: 'Tâm lý học hành vi',
+        shortName: 'Tâm lý học hành vi',
+        color: '#f06292',
+        textColor: '#1a0a10',
+        desc: 'Hội chứng thối não, cơ chế trì hoãn, điều tiết cảm xúc và quản lý thời gian dựa trên bằng chứng.',
+        svg: `<svg viewBox="0 0 240 160" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" fill="#ffd6e5"/>
+          <circle cx="72" cy="80" r="34" fill="#f06292" opacity="0.35"/>
+          <circle cx="168" cy="80" r="34" fill="#ad1457" opacity="0.25"/>
+          <path d="M72 46 A34 34 0 1 1 72 114 C105 114 135 46 168 46 A34 34 0 1 1 168 114 C135 114 105 46 72 46 Z" fill="none" stroke="#880e4f" stroke-width="5"/>
+          <circle cx="72" cy="80" r="10" fill="#880e4f"/>
+          <circle cx="168" cy="80" r="10" fill="#f06292"/>
+        </svg>`
+      },
+      {
+        id: 'eq',
+        name: 'EQ (Trí tuệ cảm xúc)',
+        shortName: 'EQ (Trí tuệ cảm xúc)',
+        color: '#f97316',
+        textColor: '#1c0c02',
+        desc: 'Nhận diện, điều tiết cảm xúc, năng lực thấu cảm và bản chất khoa học của trí tuệ cảm xúc trong công việc.',
+        svg: `<svg viewBox="0 0 240 160" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" fill="#2b1404"/>
+          <circle cx="95" cy="80" r="42" fill="#f97316" opacity="0.45"/>
+          <circle cx="145" cy="80" r="42" fill="#fbbf24" opacity="0.45"/>
+          <circle cx="120" cy="80" r="16" fill="#fff7ed"/>
+          <path d="M112 80 Q120 70 128 80 Q120 90 112 80 Z" fill="#ea580c"/>
+        </svg>`
+      },
+      {
+        id: 'law',
+        name: 'Luật học',
+        shortName: 'Luật học',
+        color: '#78909c',
+        textColor: '#0e171c',
+        desc: 'Pháp luật hình sự, hôn nhân gia đình, quyền tài sản, thừa kế và khung pháp lý kinh doanh tại Việt Nam.',
+        svg: `<svg viewBox="0 0 240 160" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" fill="#172126"/>
+          <line x1="120" y1="26" x2="120" y2="126" stroke="#cfd8dc" stroke-width="3.5"/>
+          <line x1="60" y1="48" x2="180" y2="48" stroke="#cfd8dc" stroke-width="3.5"/>
+          <polygon points="60,48 42,92 78,92" fill="none" stroke="#90a4ae" stroke-width="2"/>
+          <path d="M40 92 Q60 108 80 92 Z" fill="#b0bec5"/>
+          <polygon points="180,48 162,92 198,92" fill="none" stroke="#90a4ae" stroke-width="2"/>
+          <path d="M160 92 Q180 108 200 92 Z" fill="#b0bec5"/>
+          <rect x="86" y="124" width="68" height="10" rx="4" fill="#cfd8dc"/>
+        </svg>`
+      },
+      {
+        id: 'history',
+        name: 'Văn hoá & Lịch sử',
+        shortName: 'Văn hoá & Lịch sử',
+        color: '#c85a32',
+        textColor: '#fff5ee',
+        desc: 'Di sản khoa cử, bước ngoặt cải cách và ký ức văn minh qua từng quốc gia, vùng đất.',
+        hasLocation: true,
+        svg: `<svg viewBox="0 0 240 160" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" fill="#4a1e10"/>
+          <circle cx="120" cy="90" r="55" fill="#c85a32" opacity="0.35"/>
+          <polygon points="120,25 170,130 70,130" fill="#e68a5c"/>
+          <polygon points="120,25 145,130 70,130" fill="#c85a32"/>
+          <rect x="55" y="130" width="130" height="10" fill="#f5efe6" opacity="0.85"/>
+          <circle cx="180" cy="40" r="14" fill="#f5c542"/>
+        </svg>`
+      },
+      {
+        id: 'education',
+        name: 'Giáo dục',
+        shortName: 'Giáo dục',
+        color: '#5cd6b8',
+        textColor: '#0b2620',
+        desc: 'Khoa học về trí nhớ, hiệu ứng kiểm tra, tư duy phát triển và phương pháp tự học thực chứng.',
+        svg: `<svg viewBox="0 0 240 160" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" fill="#d9faf0"/>
+          <path d="M35 120 Q78 100 120 120 Q162 100 205 120 L205 132 Q162 112 120 132 Q78 112 35 132 Z" fill="#0b2620"/>
+          <circle cx="120" cy="65" r="30" fill="#5cd6b8"/>
+          <path d="M120 35 L120 95 M90 65 L150 65" stroke="#0b2620" stroke-width="2.5"/>
+          <circle cx="80" cy="45" r="6" fill="#0b2620"/>
+          <circle cx="165" cy="48" r="8" fill="#1b7a64"/>
+        </svg>`
+      },
+      {
+        id: 'economy',
+        name: 'Kinh tế & Dòng tiền',
+        shortName: 'Kinh tế & Dòng tiền',
+        color: '#f5c542',
+        textColor: '#211803',
+        desc: 'Kinh tế học hành vi, ác cảm mất mát, lãi kép, lạm phát và quản trị tài chính cá nhân.',
+        svg: `<svg viewBox="0 0 240 160" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" fill="#2b2105"/>
+          <rect x="35" y="95" width="24" height="45" fill="#f5c542" opacity="0.5"/>
+          <rect x="72" y="75" width="24" height="65" fill="#f5c542" opacity="0.7"/>
+          <rect x="109" y="55" width="24" height="85" fill="#f5c542" opacity="0.85"/>
+          <rect x="146" y="38" width="24" height="102" fill="#f5c542"/>
+          <polyline points="35,90 84,65 121,48 160,28 202,42" fill="none" stroke="#fff8e1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="202" cy="42" r="6" fill="#fff8e1"/>
+        </svg>`
+      },
+      {
+        id: 'tech',
+        name: 'Công nghệ & AI',
+        shortName: 'Công nghệ & AI',
+        color: '#b39ddb',
+        textColor: '#1b102e',
+        desc: 'AlphaGenome, AI kiểm chứng toán học, khung pháp lý AI 2026, Transformer và bán dẫn.',
+        svg: `<svg viewBox="0 0 240 160" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" fill="#1d142e"/>
+          <rect x="75" y="35" width="90" height="90" rx="12" fill="#b39ddb" opacity="0.2" stroke="#b39ddb" stroke-width="3"/>
+          <rect x="96" y="56" width="48" height="48" rx="6" fill="#b39ddb"/>
+          <line x1="40" y1="60" x2="75" y2="60" stroke="#ede7f6" stroke-width="3"/>
+          <line x1="40" y1="100" x2="75" y2="100" stroke="#ede7f6" stroke-width="3"/>
+          <line x1="165" y1="60" x2="200" y2="60" stroke="#ede7f6" stroke-width="3"/>
+          <line x1="165" y1="100" x2="200" y2="100" stroke="#ede7f6" stroke-width="3"/>
+          <circle cx="120" cy="80" r="10" fill="#1d142e"/>
+        </svg>`
+      },
+      {
+        id: 'health',
+        name: 'Y khoa & Sức khỏe',
+        shortName: 'Y khoa & Sức khỏe',
+        color: '#80deea',
+        textColor: '#072429',
+        desc: 'Thống kê Y tế Thế giới 2026 (WHO), bệnh lao, thiếu máu, ô nhiễm không khí và khoa học giấc ngủ.',
+        svg: `<svg viewBox="0 0 240 160" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" fill="#e0f7fa"/>
+          <polyline points="15,85 65,85 82,42 102,122 122,60 138,85 225,85" fill="none" stroke="#006064" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="185" cy="45" r="18" fill="#80deea"/>
+          <path d="M185 35 L185 55 M175 45 L195 45" stroke="#072429" stroke-width="3.5"/>
+        </svg>`
+      },
+      {
+        id: 'ethics',
+        name: 'Đạo đức xã hội',
+        shortName: 'Đạo đức xã hội',
+        color: '#b71c1c',
+        textColor: '#fff5f5',
+        desc: 'Thế hệ lo âu và sự biến đổi chuẩn mực tương tác xã hội trong kỷ nguyên số.',
+        svg: `<svg viewBox="0 0 240 160" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" fill="#2b0707"/>
+          <line x1="120" y1="28" x2="120" y2="132" stroke="#f5efe6" stroke-width="3"/>
+          <line x1="55" y1="52" x2="185" y2="76" stroke="#ef5350" stroke-width="4"/>
+          <circle cx="55" cy="82" r="18" fill="#b71c1c"/>
+          <circle cx="185" cy="108" r="22" fill="#f5efe6" opacity="0.85"/>
+          <rect x="85" y="130" width="70" height="8" rx="4" fill="#f5efe6"/>
+        </svg>`
+      },
+      {
+        id: 'geopolitics',
+        name: 'Chính trị',
+        shortName: 'Chính trị',
+        color: '#2962ff',
+        textColor: '#f5f8ff',
+        desc: 'Cục diện chính trị thế giới 2026, ngân sách quốc phòng, Bẫy Thucydides và chuỗi cung ứng toàn cầu.',
+        svg: `<svg viewBox="0 0 240 160" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" fill="#091538"/>
+          <circle cx="120" cy="80" r="52" fill="none" stroke="#2962ff" stroke-width="3"/>
+          <ellipse cx="120" cy="80" rx="24" ry="52" fill="none" stroke="#82b1ff" stroke-width="2"/>
+          <line x1="68" y1="80" x2="172" y2="80" stroke="#82b1ff" stroke-width="2"/>
+          <circle cx="96" cy="55" r="5" fill="#f5c542"/>
+          <circle cx="152" cy="95" r="5" fill="#ff5252"/>
+        </svg>`
+      },
+      {
+        id: 'travel',
+        name: 'Du lịch & Khám phá',
+        shortName: 'Du lịch & Khám phá',
+        color: '#2e7d32',
+        textColor: '#f1fff2',
+        desc: 'Bài toán quá tải du lịch tại các di sản thế giới và mô hình thám hiểm bảo tồn bền vững.',
+        hasLocation: true,
+        svg: `<svg viewBox="0 0 240 160" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" fill="#0b240d"/>
+          <circle cx="178" cy="42" r="18" fill="#f5c542"/>
+          <polygon points="15,145 85,52 150,145" fill="#2e7d32"/>
+          <polygon points="95,145 155,68 225,145" fill="#4caf50"/>
+          <path d="M68 75 L85 52 L102 75 L92 70 L85 77 L78 70 Z" fill="#f5efe6"/>
+        </svg>`
+      }
+    ];
+
+    const TOPIC_MAP = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+
+    const LOCATION_TAGS = [
+      'Toàn cầu',
+      'Việt Nam',
+      'Việt Nam - An Giang',
+      'Việt Nam - Hà Nội',
+      'Việt Nam - Quảng Bình',
+      'Nhật Bản',
+      'Ý - Venice',
+      'Hoa Kỳ',
+      'Đài Loan',
+      'Châu Âu'
+    ];
+
+    // =========================================================================
+    // 2. 32 CURATED ACADEMIC DRAWERS (VERIFIED REAL RESEARCH, 2026 UPDATES & CITATIONS)
+    // =========================================================================
+    const CURATED_DRAWERS = {
+      1: {
+        id: 1,
+        topicId: 'behavior',
+        title: "Hội chứng 'Thối não' (Brain Rot) và sự suy giảm chú ý ở người trẻ",
+        location: 'Toàn cầu',
+        keyStat: '71 nghiên cứu (98.299 người): tương quan chú ý r = −0,38 và kiềm chế bốc đồng r = −0,41; 88% nghiên cứu là cắt ngang.',
+        paragraphs: [
+          'Trong bối cảnh video ngắn ngày càng phổ biến, “thối não” (brain rot) là cách gọi trên mạng để diễn tả cảm giác đầu óc trì trệ, khó tập trung sau khi liên tục tiếp nhận nội dung giải trí, chứ không phải một chẩn đoán y khoa. Nghiên cứu cho thấy việc xem video ngắn nhiều có liên hệ với một số khó khăn về nhận thức và sức khỏe tinh thần ở người trẻ. Cụ thể, phân tích tổng hợp của Nguyen và cộng sự (2025), gồm 71 nghiên cứu với 98.299 người tham gia, ghi nhận mối tương quan giữa mức độ sử dụng video ngắn cao hơn và khả năng chú ý kém hơn (r = −0,38), cũng như khả năng kiềm chế phản ứng bốc đồng thấp hơn (r = −0,41).',
+          'Một tổng quan khác tập trung vào người từ 25 tuổi trở xuống cho thấy việc xem nhiều mà không có kế hoạch còn liên quan đến khó khăn về trí nhớ làm việc và khả năng tự điều chỉnh hành vi (Ebster và cộng sự, 2026). Tuy nhiên, 88% trong số 42 nghiên cứu được tổng hợp là nghiên cứu cắt ngang, nên chưa thể kết luận rằng xem video ngắn trực tiếp gây suy giảm nhận thức. Vì vậy, thay vì xem “thối não” là hậu quả tất yếu của việc dùng mạng xã hội, cần chú ý hơn đến cách sử dụng, đặc biệt là khi người trẻ thấy mình khó dừng xem hoặc việc xem lấn át thời gian học tập và nghỉ ngơi.'
+        ],
+        references: [
+          'Nguyen, L., và cộng sự (2025). Feeds, feelings, and focus: A systematic review and meta-analysis examining the cognitive and mental health correlates of short-form video use. Psychological Bulletin, 151(9), 1125–1146. DOI: 10.1037/bul0000498.',
+          'Ebster, M., Lauerer, M., Nagel, E., & Schmidt, S. (2026). Taming the endless scroll? Short-form videos, digital routines and neurocognitive outcomes in youth: A systematic literature review. European Child & Adolescent Psychiatry. DOI: 10.1007/s00787-026-03083-7.'
+        ]
+      },
+      2: {
+        id: 2,
+        topicId: 'behavior',
+        title: 'Cái bẫy trì hoãn không phải do lười biếng mà do điều tiết cảm xúc',
+        location: 'Toàn cầu',
+        keyStat: '80–95% sinh viên đại học trì hoãn thường xuyên và khoảng 20% người trưởng thành trì hoãn mãn tính (Steel, 2007).',
+        paragraphs: [
+          'Trì hoãn (procrastination) là việc tự nguyện hoãn lại một nhiệm vụ dự định dù biết rõ sự chậm trễ đó sẽ mang lại hậu quả tiêu cực. Phân tích tổng hợp quy mô lớn của Piers Steel (2007) trên 691 mối tương quan cho thấy hiện tượng này phổ biến đặc biệt trong môi trường học thuật, với khoảng 80% đến 95% sinh viên đại học thường xuyên trì hoãn và khoảng 20% người trưởng thành gặp tình trạng trì hoãn mãn tính. Nghiên cứu tâm lý học hiện đại của Sirois và Pychyl (2013) chỉ ra rằng gốc rễ của trì hoãn không phải là sự yếu kém trong quản lý thời gian hay lười biếng, mà là sự thất bại trong điều tiết cảm xúc: khi đối mặt với một bài tập gây lo âu, nhàm chán hoặc sợ thất bại, não bộ ưu tiên "sửa chữa tâm trạng ngắn hạn" bằng cách lướt mạng hoặc chơi game thay vì bảo vệ mục tiêu dài hạn.',
+          'Tuy vậy, giới nghiên cứu cũng lưu ý rằng phần lớn dữ liệu về trì hoãn dựa trên bảng tự báo cáo (self-report), vốn có thể chịu ảnh hưởng bởi cảm giác tội lỗi chủ quan của người tham gia. Do đó, thay vì tự trách bản thân thiếu ý chí — điều vô tình làm tăng thêm cảm xúc tiêu cực và đẩy vòng lặp trì hoãn nặng hơn — giải pháp hiệu quả là giảm ngưỡng kháng cự cảm xúc bằng cách chia nhỏ nhiệm vụ xuống bước khởi đầu dưới 5 phút và tách biệt hoàn toàn không gian học khỏi các nguồn kích thích tức thời.'
+        ],
+        references: [
+          'Steel, P. (2007). The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure. Psychological Bulletin, 133(1), 65–94. DOI: 10.1037/0033-2909.133.1.65.',
+          'Sirois, F., & Pychyl, T. (2013). Procrastination and the priority of short-term mood regulation: Consequences for future self. Social and Personality Psychology Compass, 7(2), 115–127. DOI: 10.1111/spc3.12011.'
+        ]
+      },
+      3: {
+        id: 3,
+        topicId: 'economy',
+        title: 'Ác cảm mất mát (Loss Aversion) và lý do con người quản lý dòng tiền kém lý trí',
+        location: 'Toàn cầu',
+        keyStat: 'Nỗi đau khi mất tiền mạnh gấp khoảng 2 lần niềm vui khi nhận được khoản tương đương (hệ số λ ≈ 2,25).',
+        paragraphs: [
+          'Trong kinh tế học hành vi, ác cảm mất mát (loss aversion) mô tả xu hướng con người cảm nhận nỗi đau tâm lý từ việc mất mát mạnh hơn rất nhiều so với niềm vui khi đạt được lợi ích tương đương. Theo Lý thuyết Triển vọng (Prospect Theory) do Daniel Kahneman và Amos Tversky công bố năm 1979 trên tạp chí Econometrica, và được hiệu chỉnh định lượng vào năm 1992, hệ số ác cảm mất mát trung bình đạt mức λ ≈ 2,25 — nghĩa là mất đi 1 triệu đồng gây khó chịu gấp hơn hai lần cảm giác hài lòng khi kiếm được 1 triệu đồng.',
+          'Dù là một trong những phát hiện có ảnh hưởng sâu rộng nhất của kinh tế học hiện đại, các nghiên cứu thực nghiệm gần đây cho thấy mức độ ác cảm mất mát không cố định tuyệt đối: hiệu ứng này yếu đi đáng kể khi khoản tiền quá nhỏ so với tổng tài sản, hoặc ở những nhà giao dịch chuyên nghiệp đã quen với biến động thị trường. Vì vậy, để quản trị dòng tiền lý trí hơn, mỗi cá nhân cần thiết lập trước các quy tắc tài chính định lượng thay vì ra quyết định ngay trong thời điểm cảm xúc đang bị chi phối.'
+        ],
+        references: [
+          'Kahneman, D., & Tversky, A. (1979). Prospect Theory: An analysis of decision under risk. Econometrica, 47(2), 263–291. DOI: 10.2307/1914185.',
+          'Tversky, A., & Kahneman, D. (1992). Advances in prospect theory: Cumulative representation of uncertainty. Journal of Risk and Uncertainty, 5(4), 297–323. DOI: 10.1007/BF00122574.'
+        ]
+      },
+      4: {
+        id: 4,
+        topicId: 'crime',
+        title: 'Vụ án lừa đảo chiếm đoạt hàng chục tỷ đồng tại An Giang (25/12/2026)',
+        location: 'Việt Nam - An Giang',
+        keyStat: 'Khởi tố, bắt tạm giam ngày 25/12/2026 | Thiệt hại: Hàng chục tỷ đồng (Nguồn: bocongan.gov.vn).',
+        paragraphs: [
+          'Ngày 25/12/2026, Cơ quan Cảnh sát điều tra Công an tỉnh An Giang đã tống đạt quyết định khởi tố bị can và thi hành lệnh bắt tạm giam đối với đối tượng có hành vi lừa đảo chiếm đoạt tài sản với quy mô lên tới hàng chục tỷ đồng. Theo thông tin xác thực đăng tải trên Cổng thông tin điện tử Bộ Công an (bocongan.gov.vn), đối tượng đã lợi dụng lòng tin của nhiều cá nhân, đưa ra các thông tin gian dối về hoạt động kinh doanh, huy động vốn hoặc giao dịch tài sản sinh lời cao để chiếm đoạt tiền sử dụng vào mục đích cá nhân và trả nợ xoay vòng.',
+          'Vụ việc một lần nữa gióng lên hồi chuông cảnh báo về loại hình tội phạm lừa đảo tài chính lợi dụng mối quan hệ quen biết và tâm lý muốn sinh lời nhanh, đòi hỏi người dân phải kiểm chứng chặt chẽ tính pháp lý của mọi giao dịch vốn thay vì tin tưởng vào các cam kết miệng.'
+        ],
+        psychologyAnalysis: 'Dưới góc nhìn tâm lý học tội phạm, hành vi lừa đảo chiếm đoạt tài sản quy mô lớn thường vận hành theo mô hình "Tam giác gian lận" (Fraud Triangle) của Donald Cressey (1953) gồm 3 đỉnh: Áp lực tài chính không thể chia sẻ (nợ nần, thua lỗ), Cơ hội (kẽ hở niềm tin từ nạn nhân) và Hợp lý hóa (tự thuyết phục bản thân rằng mình chỉ "mượn tạm" rồi sẽ trả lại khi làm ăn có lãi). Khi vòng xoáy nợ nần mất kiểm soát, cơ chế tự dối mình (self-deception) cùng hiệu ứng leo thang cam kết khiến đối tượng tiếp tục dựng nên những kịch bản gian dối lớn hơn để che đậy sai phạm cũ.',
+        references: [
+          'Cổng thông tin điện tử Bộ Công an (25/12/2026). Công an tỉnh An Giang khởi tố, bắt tạm giam đối tượng lừa đảo chiếm đoạt hàng chục tỷ đồng. Truy cập tại bocongan.gov.vn.',
+          'Cressey, D. R. (1953). Other People’s Money: A Study in the Social Psychology of Embezzlement. Glencoe, IL: Free Press.'
+        ]
+      },
+      5: {
+        id: 5,
+        topicId: 'history',
+        title: 'Quốc Tử Giám và truyền thống khoa cử gần 900 năm của Việt Nam',
+        location: 'Việt Nam - Hà Nội',
+        keyStat: '82 tấm bia Tiến sĩ ghi danh 1.304 vị tiến sĩ (1442–1779), được UNESCO công nhận Di sản Tư liệu Thế giới năm 2010.',
+        paragraphs: [
+          'Hệ thống khoa cử Nho học là trụ cột tuyển chọn nhân tài cho bộ máy quản trị quốc gia Đại Việt và Việt Nam suốt gần chín thế kỷ. Khởi đầu từ việc vua Lý Thánh Tông lập Văn Miếu năm 1070 và vua Lý Nhân Tông mở khoa thi Minh Kinh Bác Học đầu tiên năm 1075, truyền thống này kéo dài qua các triều đại cho đến khoa thi cuối cùng vào năm 1919. Hiện nay, 82 tấm bia đá dựng tại Văn Miếu – Quốc Tử Giám (Hà Nội) vẫn lưu giữ tên tuổi của 1.304 vị tiến sĩ đỗ đạt (1442–1779) và đã được UNESCO ghi danh là Di sản Tư liệu Thế giới năm 2010.',
+          'Nhìn từ góc độ sử học phản biện, bên cạnh giá trị tích cực là tuyển chọn quan lại dựa trên học lực, lối học khoa cử nặng về từ chương và khuôn mẫu kinh điển về sau đã bộc lộ sự bảo thủ, thiếu hụt khoa học thực nghiệm khi đối diện với làn sóng cận đại hóa phương Tây thế kỷ 19.'
+        ],
+        references: [
+          'UNESCO Memory of the World Register (2010). Stone Stele Records of Royal Examinations of the Le and Mac Dynasties (1442–1779).',
+          'Ngô Sĩ Liên và các sử thần triều Lê. Đại Việt sử ký toàn thư (NXB Khoa học Xã hội).'
+        ]
+      },
+      6: {
+        id: 6,
+        topicId: 'history',
+        title: 'Minh Trị Duy Tân (1868) và cuộc chuyển mình từ phong kiến sang cường quốc công nghiệp',
+        location: 'Nhật Bản',
+        keyStat: 'Phái đoàn Iwakura (1871–1873) khảo sát 12 nước phương Tây; giáo dục bắt buộc (1872) đưa tỷ lệ biết chữ vượt 90%.',
+        paragraphs: [
+          'Minh Trị Duy Tân bắt đầu từ năm 1868 là một trong những cuộc cải cách thể chế toàn diện và nhanh chóng nhất trong lịch sử cận đại. Chính quyền Minh Trị đã cử Phái đoàn Iwakura (1871–1873) đi khảo sát trực tiếp thể chế, pháp luật, công nghiệp và quân sự tại 12 quốc gia phương Tây, đồng thời ban hành Đạo luật Giáo dục năm 1872 giúp tỷ lệ biết chữ của Nhật Bản vượt 90% vào đầu thế kỷ 20.',
+          'Tuy nhiên, các sử gia như Marius B. Jansen cũng chỉ ra mặt trái sâu sắc: việc xây dựng nhà nước tập quyền xoay quanh khẩu hiệu "Phú quốc cường binh" mà thiếu cơ chế kiểm soát quyền lực quân đội đã dần đẩy Nhật Bản vào con đường chủ nghĩa quân phiệt trong nửa đầu thế kỷ 20.'
+        ],
+        references: [
+          'Jansen, M. B. (2000). The Making of Modern Japan. Belknap Press of Harvard University Press.',
+          'Gordon, A. (2003). A Modern History of Japan: From Tokugawa Times to the Present. Oxford University Press.'
+        ]
+      },
+      7: {
+        id: 7,
+        topicId: 'education',
+        title: 'Hiệu ứng kiểm tra (Testing Effect) — Tại sao đọc lại giáo trình là cách ôn thi kém hiệu quả nhất',
+        location: 'Toàn cầu',
+        keyStat: 'Sau 1 tuần, nhóm tự kiểm tra nhớ 56% kiến thức so với 42% ở nhóm đọc đi đọc lại (Roediger & Karpicke, 2006).',
+        paragraphs: [
+          'Phần lớn học sinh, sinh viên có thói quen ôn thi bằng cách đọc đi đọc lại vở ghi, nhưng khoa học nhận thức chứng minh đây là phương pháp tạo ra "ảo giác thành thạo". Trong thí nghiệm kinh điển năm 2006, Henry Roediger và Jeffrey Karpicke ghi nhận sau 1 tuần, nhóm tự kiểm tra (Active Recall) nhớ tới 56% lượng kiến thức, vượt xa mức 42% của nhóm đọc lại nhiều lần.',
+          'Dẫu vậy, hiệu ứng kiểm tra không thể thay thế bước hiểu bản chất ban đầu. Ứng dụng tối ưu cho ôn thi đại học là kết hợp hiểu sâu khung lý thuyết với việc liên tục đóng sách tự giải thích lại, làm đề bấm giờ và ôn lại lỗi sai theo chu kỳ ngắt quãng.'
+        ],
+        references: [
+          'Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science, 17(3), 249–255. DOI: 10.1111/j.1467-9280.2006.01693.x.',
+          'Dunlosky, J., et al. (2013). Improving students’ learning with effective learning techniques. Psychological Science in the Public Interest, 14(1), 4–58.'
+        ]
+      },
+      8: {
+        id: 8,
+        topicId: 'tech',
+        title: 'Kiến trúc Transformer (2017) — Cú hích thay đổi hoàn toàn trí tuệ nhân tạo hiện đại',
+        location: 'Hoa Kỳ',
+        keyStat: 'Bài báo "Attention Is All You Need" (2017) loại bỏ mạng hồi quy tuần tự, mở đường cho kỷ nguyên LLM.',
+        paragraphs: [
+          'Trước năm 2017, các mô hình ngôn ngữ dựa vào mạng hồi quy (RNN, LSTM) đọc từng từ tuần tự nên rất chậm và dễ quên ngữ cảnh dài. Nhóm nghiên cứu của Ashish Vaswani tại Google Brain công bố bài báo "Attention Is All You Need" tại NeurIPS 2017, giới thiệu kiến trúc Transformer dựa hoàn toàn trên cơ chế Tự chú ý (Self-Attention), cho phép xử lý song song toàn bộ chuỗi văn bản và đặt nền móng cho GPT và Gemini.',
+          'Tuy nhiên, Transformer tiêu tốn hạ tầng tính toán khổng lồ và vẫn tồn tại hiện tượng "ảo giác" (hallucination) do bản chất là dự đoán xác suất token. Người học công nghệ cần xem AI là công cụ khuếch đại tư duy và luôn kiểm chứng chéo thông tin.'
+        ],
+        references: [
+          'Vaswani, A., Shazeer, N., Parmar, N., et al. (2017). Attention Is All You Need. Advances in Neural Information Processing Systems (NeurIPS), 30, 5998–6008.'
+        ]
+      },
+      9: {
+        id: 9,
+        topicId: 'health',
+        title: 'Khủng hoảng thiếu ngủ và cái giá thần kinh ở thanh thiếu niên',
+        location: 'Toàn cầu',
+        keyStat: 'Hơn 70% học sinh trung học tại Mỹ ngủ ít hơn mức khuyến nghị 8–10 giờ vào ngày đi học (CDC).',
+        paragraphs: [
+          'Theo khuyến nghị của Viện Hàn lâm Y học Giấc ngủ Hoa Kỳ (Paruthi và cộng sự, 2016), thanh thiếu niên cần ngủ 8–10 giờ mỗi đêm. Nghiên cứu của Xie và cộng sự (2013) trên Science phát hiện ở chuột rằng trong giấc ngủ, hệ thống Glymphatic mở rộng khoảng kẽ tới 60% để đào thải chất thải chuyển hóa thần kinh. Đáng lo ngại là dữ liệu CDC cho thấy hơn 70% học sinh trung học ngủ thiếu giờ vào ngày đi học.',
+          'Thay vì thức khuya ôn bài hay lướt điện thoại — hành động làm suy yếu quá trình củng cố trí nhớ dài hạn tại hồi hải mã — việc giữ giờ thức dậy cố định và ngắt ánh sáng xanh trước khi ngủ là khoản đầu tư hiệu suất cao nhất cho trí não.'
+        ],
+        references: [
+          'Paruthi, S., et al. (2016). Recommended amount of sleep for pediatric populations. Journal of Clinical Sleep Medicine, 12(6), 785–786.',
+          'Xie, L., et al. (2013). Sleep drives metabolite clearance from the adult brain. Science, 342(6156), 373–377.'
+        ]
+      },
+      10: {
+        id: 10,
+        topicId: 'geopolitics',
+        title: 'Bẫy Thucydides và cuộc cạnh tranh chiến lược Mỹ - Trung thế kỷ 21',
+        location: 'Toàn cầu',
+        keyStat: 'Trong 16 trường hợp cường quốc mới thách thức cường quốc thống trị suốt 500 năm qua, 12 trường hợp dẫn đến chiến tranh (Allison, 2017).',
+        paragraphs: [
+          'Khái niệm "Bẫy Thucydides" do giáo sư Graham Allison (Đại học Harvard) phổ biến khảo sát 16 trường hợp cường quốc mới nổi thách thức cường quốc thống trị trong 500 năm lịch sử hiện đại, và ghi nhận 12 trên 16 trường hợp kết thúc bằng chiến tranh. Khung phân tích này thường được dùng để lý giải căng thẳng chiến lược giữa Hoa Kỳ và Trung Quốc.',
+          'Tuy nhiên, nhiều học giả phản biện rằng thế kỷ 21 có hai biến số mới là răn đe hạt nhân và sự phụ thuộc lẫn nhau cực sâu về chuỗi cung ứng kinh tế toàn cầu. Giá trị của Bẫy Thucydides nằm ở lời cảnh báo cần cơ chế quản trị khủng hoảng để tránh tính toán sai lầm.'
+        ],
+        references: [
+          'Allison, G. (2017). Destined for War: Can America and China Escape Thucydides’s Trap? Harvard Kennedy School Belfer Center.'
+        ]
+      },
+      11: {
+        id: 11,
+        topicId: 'travel',
+        title: 'Quá tải du lịch (Overtourism) và bài toán bảo tồn di sản tại Venice',
+        location: 'Ý - Venice',
+        keyStat: 'Dân số trung tâm Venice giảm từ ~175.000 (1951) xuống dưới 50.000 (2022–2024), nhưng đón 20–30 triệu lượt khách/năm.',
+        paragraphs: [
+          'Trung tâm lịch sử Venice (Ý) là ví dụ điển hình nhất về quá tải du lịch: dân số thường trú giảm từ khoảng 175.000 người (1951) xuống dưới 50.000 người, trong khi thành phố phải gánh 20–30 triệu lượt khách mỗi năm. Năm 2024, Venice trở thành thành phố đầu tiên trên thế giới thử nghiệm thu phí vào cửa 5 euro đối với khách tham quan trong ngày vào dịp cao điểm.',
+          'Các nhà nghiên cứu lưu ý rằng thu phí hành chính chỉ là giải pháp tình thế nếu thiếu chính sách điều tiết chỗ ở ngắn hạn và phân luồng du khách sang các vùng lân cận.'
+        ],
+        references: [
+          'UNWTO (2018). ‘Overtourism’? Understanding and Managing Urban Tourism Growth beyond Perceptions. DOI: 10.18111/9789284420070.',
+          'Comune di Venezia (2022–2024). Official Demographic Statistics & Venice Access Fee Reports.'
+        ]
+      },
+      12: {
+        id: 12,
+        topicId: 'behavior',
+        title: 'Kỹ thuật Implementation Intentions (Ý định thực thi) trong quản lý thời gian',
+        location: 'Toàn cầu',
+        keyStat: 'Phân tích tổng hợp 94 nghiên cứu (>8.000 người): công thức "Nếu X thì Y" đạt mức ảnh hưởng trung bình-lớn (d = 0,65).',
+        paragraphs: [
+          'Để thu hẹp khoảng cách giữa ý định và hành động, nhà tâm lý học Peter Gollwitzer đề xuất kỹ thuật Ý định thực thi theo cấu trúc "Nếu [tình huống X] xảy ra, tôi sẽ thực hiện [hành động Y]". Phân tích tổng hợp của Gollwitzer và Sheeran (2006) trên 94 nghiên cứu với hơn 8.000 người tham gia cho thấy chiến lược này tạo ra mức độ ảnh hưởng d = 0,65 trong việc nâng cao tỷ lệ hoàn thành mục tiêu.',
+          'Tuy nhiên, nếu lập quá nhiều kế hoạch "Nếu – Thì" chồng chéo cùng lúc, hiệu quả sẽ giảm mạnh. Mỗi ngày chỉ nên thiết lập 1–2 câu lệnh sắc bén cho thói quen cốt lõi nhất.'
+        ],
+        references: [
+          'Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis. Advances in Experimental Social Psychology, 38, 69–119.'
+        ]
+      },
+      13: {
+        id: 13,
+        topicId: 'economy',
+        title: 'Lãi kép, lạm phát và cái bẫy "Lạm phát lối sống" (Lifestyle Creep)',
+        location: 'Toàn cầu',
+        keyStat: 'Thiếu hiểu biết về lãi kép và lạm phát là nguyên nhân hàng đầu khiến người trẻ khó xây dựng quỹ dự phòng (OECD).',
+        paragraphs: [
+          'Quản trị tài chính cá nhân đòi hỏi hiểu rõ lạm phát bào mòn sức mua tiền mặt nhàn rỗi và lãi kép giúp tài sản sinh lời theo cấp số nhân. Các khảo sát quốc tế của OECD (2023) chỉ ra phần lớn người trẻ dễ rơi vào "lạm phát lối sống" — khi thu nhập tăng, chi tiêu hưởng thụ lập tức tăng theo khiến tỷ lệ tích lũy vẫn bằng không.',
+          'Giá trị lớn nhất của việc ghi chép dòng tiền ngay từ tuổi 18–20 nằm ở việc hình thành kỷ luật tài chính và quỹ khẩn cấp trước khi bước vào giai đoạn có thu nhập lớn hơn.'
+        ],
+        references: [
+          'Modigliani, F., & Brumberg, R. (1954). Utility analysis and the consumption function. Post-Keynesian Economics.',
+          'OECD (2023). OECD/INFE 2023 International Survey of Adult Financial Literacy. DOI: 10.1787/56003a32-en.'
+        ]
+      },
+      14: {
+        id: 14,
+        topicId: 'ethics',
+        title: 'Thế hệ lo âu và sự biến đổi chuẩn mực tương tác xã hội thời mạng xã hội',
+        location: 'Hoa Kỳ',
+        keyStat: 'Dữ liệu CDC (2011–2021) ghi nhận sự gia tăng mạnh tỷ lệ lo âu, trầm cảm ở thanh thiếu niên sau năm 2012.',
+        paragraphs: [
+          'Dựa trên dữ liệu CDC Hoa Kỳ (2011–2021), Jonathan Haidt trong The Anxious Generation (2024) lập luận rằng sự dịch chuyển sang "tuổi thơ dựa trên màn hình điện thoại" đã gây ra thiếu ngủ, phân mảnh chú ý và so sánh xã hội quá mức.',
+          'Tuy nhiên, Candice Odgers trên tạp chí Nature (2024) phản biện rằng phần lớn bằng chứng vẫn mang tính tương quan và không nên bỏ qua các yếu tố kinh tế – xã hội như áp lực học tập và bất bình đẳng. Người trẻ cần vừa đặt ranh giới với mạng xã hội, vừa nuôi dưỡng quan hệ trực tiếp ngoài đời thực.'
+        ],
+        references: [
+          'Haidt, J. (2024). The Anxious Generation. Penguin Press.',
+          'Odgers, C. L. (2024). The great rewiring: is social media really behind an epidemic of teenage mental illness? Nature, 628, 29–30.'
+        ]
+      },
+      15: {
+        id: 15,
+        topicId: 'crime',
+        title: 'Vụ án nam sinh lớp 12 hành hung cô giáo (21/10/2026)',
+        location: 'Việt Nam',
+        keyStat: 'Khởi tố, bắt tạm giam ngày 21/10/2026 về hành vi hành hung giáo viên (Nguồn: thanglong.baochinhphu.vn).',
+        paragraphs: [
+          'Ngày 21/10/2026, Báo Điện tử Chính phủ (thanglong.baochinhphu.vn) đưa tin Cơ quan Cảnh sát điều tra đã ra quyết định khởi tố vụ án, khởi tố bị can và bắt tạm giam một nam sinh lớp 12 để điều tra về hành vi hành hung cô giáo ngay trong môi trường học đường. Xuất phát từ mâu thuẫn, bức xúc trong quá trình nhắc nhở kỷ luật trên lớp, nam sinh này đã mất kiểm soát và sử dụng bạo lực trực tiếp đối với giáo viên, gây phẫn nộ sâu sắc trong dư luận xã hội.',
+          'Việc cơ quan chức năng xử lý nghiêm bằng biện pháp tố tụng hình sự khẳng định ranh giới pháp lý rõ ràng: người từ đủ 16 tuổi trở lên phải chịu hoàn toàn trách nhiệm hình sự trước pháp luật đối với các hành vi xâm phạm thân thể, danh dự của người khác.'
+        ],
+        psychologyAnalysis: 'Dưới góc độ tâm lý học phát triển và thần kinh học hành vi, thanh thiếu niên 16–18 tuổi nằm trong giai đoạn "bất cân xứng phát triển não bộ" (dual-systems model, Steinberg 2008): hệ thống viền (limbic system) xử lý cảm xúc và xung động đã phát triển cực mạnh, trong khi vỏ não trước trán (prefrontal cortex) — trung tâm kiểm soát hành vi và dự liệu hậu quả — vẫn chưa hoàn thiện cho đến khoảng tuổi 25. Khi gặp sự nhắc nhở trước đám đông (kích hoạt cảm giác mất thể diện), phản ứng "cướp quyền hạch hạnh nhân" (amygdala hijack) xảy ra tức thời, khiến cá nhân hành động bạo lực bộc phát mà hoàn toàn bỏ qua hậu quả pháp lý lâu dài.',
+        references: [
+          'Báo Điện tử Chính phủ — Chuyên trang Thủ đô Hà Nội (21/10/2026). Khởi tố, bắt tạm giam nam sinh lớp 12 hành hung cô giáo. Truy cập tại thanglong.baochinhphu.vn.',
+          'Steinberg, L. (2008). A social neuroscience perspective on adolescent risk-taking. Developmental Review, 28(1), 78–106.'
+        ]
+      },
+      16: {
+        id: 16,
+        topicId: 'crime',
+        title: 'Vụ án sai phạm kinh tế tại Công ty Việt Mỹ: Khởi tố thêm 3 bị can (07/12/2026)',
+        location: 'Việt Nam',
+        keyStat: 'Ngày 07/12/2026: Cơ quan CSĐT Bộ Công an khởi tố, bắt tạm giam thêm 3 bị can (Nguồn: baochinhphu.vn).',
+        paragraphs: [
+          'Ngày 07/12/2026, Báo Điện tử Chính phủ (baochinhphu.vn) thông tin Cơ quan Cảnh sát điều tra Bộ Công an đã mở rộng điều tra vụ án xảy ra tại Công ty Việt Mỹ, ra quyết định khởi tố bị can và thực hiện lệnh bắt tạm giam thêm 3 bị can có liên quan đến các sai phạm nghiêm trọng trong hoạt động kinh tế, quản lý tài chính và hợp thức hóa hồ sơ. Quá trình điều tra cho thấy các hành vi vi phạm không diễn ra đơn lẻ mà có sự móc nối, thông đồng giữa nhiều mắt xích ở các vị trí quản lý khác nhau.',
+          'Động thái mở rộng điều tra cho thấy tính chất phức tạp của nhóm tội phạm kinh tế có tổ chức, đòi hỏi cơ chế kiểm soát nội bộ và minh bạch hóa dòng tiền doanh nghiệp phải được siết chặt.'
+        ],
+        psychologyAnalysis: 'Trong tâm lý học tội phạm cổ cồn trắng (white-collar crime), các sai phạm kinh tế mang tính hệ thống thường được thúc đẩy bởi cơ chế "Hợp lý hóa nhóm" (group rationalization) và "Khuếch tán trách nhiệm đạo đức" (moral disengagement, Bandura 1999). Khác với tội phạm bạo lực đường phố, các bị can trong vụ án kinh tế thường có trình độ học vấn cao nhưng tự vô hiệu hóa chuẩn mực đạo đức bằng cách chia nhỏ hành vi vi phạm thành các thủ tục hành chính ("tôi chỉ ký theo chỉ đạo", "ai trong ngành cũng làm vậy"), từ đó giảm thiểu cảm giác tội lỗi cá nhân khi ký duyệt các hồ sơ sai phạm.',
+        references: [
+          'Báo Điện tử Chính phủ (07/12/2026). Vụ án tại Công ty Việt Mỹ: Khởi tố, bắt tạm giam thêm 3 bị can. Truy cập tại baochinhphu.vn.',
+          'Bandura, A. (1999). Moral disengagement in the perpetration of inhumanities. Personality and Social Psychology Review, 3(3), 193–209.'
+        ]
+      },
+      17: {
+        id: 17,
+        topicId: 'eq',
+        title: 'Mô hình 4 nhánh của Trí tuệ cảm xúc (EQ) — Nền tảng khoa học từ Salovey & Mayer',
+        location: 'Hoa Kỳ',
+        keyStat: 'Mô hình năng lực (Ability EI) gồm 4 nhánh: Nhận diện, Sử dụng, Thấu hiểu và Điều tiết cảm xúc (1990–1997).',
+        paragraphs: [
+          'Trước khi trở thành một thuật ngữ phổ biến trong sách kỹ năng mềm, Trí tuệ cảm xúc (Emotional Intelligence — EQ) được hai nhà tâm lý học Peter Salovey và John D. Mayer định nghĩa bài bản lần đầu tiên vào năm 1990 như một dạng năng lực nhận thức thực sự. Trong mô hình 4 nhánh (Four-Branch Model) hoàn thiện năm 1997, họ phân chia EQ thành 4 tầng năng lực từ thấp đến cao: (1) Nhận diện chính xác cảm xúc ở bản thân và người khác; (2) Sử dụng cảm xúc để hỗ trợ tư duy và giải quyết vấn đề; (3) Thấu hiểu nguyên nhân và sự chuyển biến phức tạp của cảm xúc; và (4) Điều tiết cảm xúc một cách có ý thức để thúc đẩy sự trưởng thành.',
+          'Điểm quan trọng cần phân biệt là EQ không đồng nghĩa với việc "luôn tỏ ra dễ chịu hay kìm nén cảm xúc". Dưới góc độ khoa học, người có EQ cao biết đọc đúng tín hiệu mà cơn giận hay nỗi lo âu đang báo hiệu, từ đó chọn phản ứng phù hợp với mục tiêu dài hạn thay vì để cảm xúc dẫn dắt mù quáng.'
+        ],
+        references: [
+          'Salovey, P., & Mayer, J. D. (1990). Emotional intelligence. Imagination, Cognition and Personality, 9(3), 185–211. DOI: 10.2190/DUGG-P24E-52WK-6CDG.',
+          'Mayer, J. D., & Salovey, P. (1997). What is emotional intelligence? In Emotional Development and Emotional Intelligence, Basic Books.'
+        ]
+      },
+      18: {
+        id: 18,
+        topicId: 'eq',
+        title: 'EQ có thực sự quan trọng hơn IQ trong hiệu suất công việc?',
+        location: 'Toàn cầu',
+        keyStat: 'Phân tích tổng hợp (Joseph & Newman, 2010): EQ dự báo hiệu suất tốt nhất ở công việc đòi hỏi lao động cảm xúc cao.',
+        paragraphs: [
+          'Sau khi cuốn sách bán chạy của Daniel Goleman (1995) ra đời, nhiều bài viết đại chúng thường trích dẫn sai lệch rằng "EQ chiếm tới 80% thành công, còn IQ chỉ chiếm 20%". Để kiểm chứng bằng dữ liệu thực nghiệm, Dana Joseph và Daniel Newman (2010) đã thực hiện phân tích tổng hợp quy mô lớn trên tạp chí Journal of Applied Psychology nhằm tách bạch tác động riêng của IQ, tính cách Big Five và EQ đối với hiệu suất công việc. Kết quả cho thấy IQ vẫn là yếu tố dự báo mạnh nhất cho năng lực học tập và hiệu suất ở các ngành kỹ thuật phức tạp, trong khi EQ đóng vai trò bổ trợ đặc biệt mạnh ở những công việc đòi hỏi mức độ "lao động cảm xúc" (emotional labor) cao như lãnh đạo, đàm phán, bán hàng và chăm sóc khách hàng.',
+          'Tuy vậy, nghiên cứu cũng chỉ ra rằng ở những công việc ít tương tác cảm xúc, tác động gia tăng của EQ lên hiệu suất khá khiêm tốn. Do đó, thay vì đối lập EQ với IQ, sinh viên khối ngành kỹ thuật và công nghệ cần kết hợp nền tảng tư duy logic sắc bén (IQ) với năng lực quản trị cảm xúc và giao tiếp nhóm (EQ) để bứt phá khi lên các vị trí quản lý.'
+        ],
+        references: [
+          'Joseph, D. L., & Newman, D. A. (2010). Emotional intelligence: An integrative meta-analysis and cascading model. Journal of Applied Psychology, 95(1), 54–78. DOI: 10.1037/a0017286.',
+          'Goleman, D. (1995). Emotional Intelligence: Why It Can Matter More Than IQ. New York: Bantam Books.'
+        ]
+      },
+      19: {
+        id: 19,
+        topicId: 'eq',
+        title: '5 trụ cột của EQ ứng dụng và kỹ thuật gọi tên cảm xúc (Affect Labeling)',
+        location: 'Toàn cầu',
+        keyStat: 'Thí nghiệm fMRI (Lieberman et al., 2007): Gọi tên cảm xúc bằng ngôn ngữ làm giảm hoạt động hạch hạnh nhân.',
+        paragraphs: [
+          'Trong khung ứng dụng thực tế của Daniel Goleman (1995), trí tuệ cảm xúc được cấu thành từ 5 năng lực cốt lõi: Tự nhận thức (Self-awareness), Tự điều chỉnh (Self-regulation), Động lực nội tại (Motivation), Thấu cảm (Empathy) và Kỹ năng xã hội (Social skills). Một trong những kỹ thuật khoa học đơn giản nhưng hiệu quả nhất để rèn luyện hai trụ cột đầu tiên là "Gọi tên cảm xúc" (Affect Labeling). Trong nghiên cứu chụp cộng hưởng từ chức năng (fMRI) của Matthew Lieberman và cộng sự (2007) trên tạp chí Psychological Science, chỉ riêng hành động chuyển hóa cảm xúc tiêu cực thành từ ngữ cụ thể (ví dụ: "tôi đang cảm thấy lo âu vì sợ trễ hạn") đã kích hoạt vỏ não trước trán bên phải và làm dịu đáng kể phản ứng căng thẳng tại hạch hạnh nhân (amygdala).',
+          'Dù kỹ thuật này không thể thay thế trị liệu tâm lý chuyên sâu đối với các rối loạn nặng, việc duy trì thói quen viết nhật ký cảm xúc hoặc dừng lại 10 giây để định danh chính xác trạng thái tâm lý của mình trước khi phản ứng là bài tập thực chiến cực kỳ hữu ích trong đối nhân xử thế.'
+        ],
+        references: [
+          'Lieberman, M. D., Eisenberger, N. I., Crockett, M. J., et al. (2007). Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli. Psychological Science, 18(5), 421–428. DOI: 10.1111/j.1467-9280.2007.01916.x.',
+          'Goleman, D. (1998). Working with Emotional Intelligence. New York: Bantam Books.'
+        ]
+      },
+      20: {
+        id: 20,
+        topicId: 'tech',
+        title: 'AlphaGenome (2026): AI của Google DeepMind giải mã vùng DNA không mã hóa',
+        location: 'Toàn cầu',
+        keyStat: 'Công bố trên tạp chí Nature (01/2026) | Xử lý chuỗi tới 1 triệu cặp bazơ DNA với độ phân giải từng đơn vị.',
+        paragraphs: [
+          'Tháng 1/2026, Google DeepMind chính thức công bố mô hình trí tuệ nhân tạo AlphaGenome trên tạp chí khoa học hàng đầu Nature, đánh dấu bước tiến vượt bậc sau thành công của AlphaFold trong sinh học phân tử. Trong khi phần lớn các công cụ trước đây chỉ tập trung vào 2% hệ gen người mã hóa trực tiếp protein, AlphaGenome được thiết kế để giải mã 98% vùng DNA còn lại ("vùng không mã hóa" — nơi chứa các công tắc điều hòa hoạt động gen và ẩn chứa phần lớn đột biến liên quan đến bệnh di truyền, ung thư). Mô hình có khả năng đọc cùng lúc chuỗi DNA dài tới 1 triệu cặp bazơ (1 Mb) và dự đoán tác động của từng đột biến đơn lẻ với độ phân giải chính xác đến từng cặp bazơ.',
+          'Tuy nhiên, các nhà di truyền học lưu ý rằng dự đoán tính toán của AI vẫn cần được kiểm chứng bằng thực nghiệm sinh học trong phòng thí nghiệm (wet-lab) trước khi ứng dụng trực tiếp vào chẩn đoán lâm sàng. AlphaGenome cho thấy hướng đi giá trị nhất của AI hiện đại không chỉ là tạo chatbot, mà là đẩy nhanh tốc độ khám phá khoa học cơ bản.'
+        ],
+        references: [
+          'Google DeepMind (January 2026). AlphaGenome: Advancing regulatory variant effect prediction with deep learning. Nature (January 2026).'
+        ]
+      },
+      21: {
+        id: 21,
+        topicId: 'tech',
+        title: 'AI kết hợp hệ thống kiểm chứng tự động trong nghiên cứu toán học năm 2026',
+        location: 'Toàn cầu',
+        keyStat: 'Xu hướng 2026: Kết hợp LLM với trình kiểm chứng hình thức (như Lean 4) giúp triệt tiêu 100% lỗi ảo giác logic.',
+        paragraphs: [
+          'Một trong những bước ngoặt lớn nhất của trí tuệ nhân tạo năm 2026 là sự chuyển dịch từ các mô hình ngôn ngữ chỉ giỏi "tạo sinh văn bản" sang hệ thống lai kết hợp AI suy luận với trình kiểm chứng toán học hình thức (Formal Proof Assistants như Lean 4). Khi giải các bài toán nghiên cứu phức tạp, LLM truyền thống thường mắc lỗi "ảo giác logic" — viết ra một chuỗi lập luận nghe rất hợp lý nhưng sai ở một bước ẩn. Bằng cách nối trực tiếp mô hình AI với bộ kiểm chứng tự động, mọi bước chứng minh do AI đề xuất đều bị máy tính kiểm tra tính đúng đắn tuyệt đối theo tiên đề toán học và phản hồi lỗi ngay lập tức để AI tự sửa.',
+          'Cách tiếp cận này đang được các nhà toán học hàng đầu đánh giá cao như một mô hình cộng tác người–máy kiểu mới: con người định hướng chiến lược và trực giác bài toán, còn AI đảm nhận việc tìm kiếm bổ đề và kiểm chứng các chuỗi suy luận dài hàng nghìn dòng. Đây cũng là nguyên tắc cốt lõi mà sinh viên lập trình cần học: luôn dùng trình biên dịch và bài test tự động để kiểm chứng code do AI sinh ra.'
+        ],
+        references: [
+          'Nature & Science News (2026). Automated theorem proving and formal verification with reasoning AI systems in 2026.',
+          'Tao, T. (2024–2026). Machine-assisted proofs and the Lean 4 formalization ecosystem.'
+        ]
+      },
+      22: {
+        id: 22,
+        topicId: 'tech',
+        title: 'Khung pháp lý AI tại Việt Nam: Luật Trí tuệ nhân tạo 2025 & Nghị định 142/2026/NĐ-CP',
+        location: 'Việt Nam',
+        keyStat: 'Luật AI 2025 + Nghị định 142/2026/NĐ-CP + Khung đạo đức AI quốc gia 2026: Quản lý theo mức độ rủi ro.',
+        paragraphs: [
+          'Năm 2026 đánh dấu bước hoàn thiện mang tính cột mốc của hành lang pháp lý cho công nghệ trí tuệ nhân tạo tại Việt Nam. Tiếp nối Luật Trí tuệ nhân tạo năm 2025, Chính phủ đã ban hành Nghị định 142/2026/NĐ-CP quy định chi tiết thi hành, cùng với Khung đạo đức AI quốc gia năm 2026 nhằm cân bằng giữa thúc đẩy đổi mới sáng tạo và kiểm soát rủi ro xã hội. Điểm cốt lõi của khung pháp lý mới là cách tiếp cận quản lý phân tầng theo mức độ rủi ro (tương đồng với thông lệ quốc tế như EU AI Act): các hệ thống AI có rủi ro cao (trong y tế, tài chính, tuyển dụng, tư pháp) phải tuân thủ quy định nghiêm ngặt về minh bạch dữ liệu, đánh giá tác động và quyền giám sát của con người, đồng thời yêu cầu gắn nhãn nội dung do AI tạo sinh nhằm chống tin giả và deepfake.',
+          'Bên cạnh đó, cơ chế thử nghiệm có kiểm soát (sandbox) cũng được thiết lập để doanh nghiệp công nghệ và startup có không gian phát triển sản phẩm mới mà không bị trói buộc bởi các quy định cũ. Đối với sinh viên ngành Công nghệ và Tự động hóa, nắm vững quy định về dữ liệu và đạo đức AI ngay từ năm 2026 đang trở thành năng lực nghề nghiệp bắt buộc.'
+        ],
+        references: [
+          'Quốc hội Việt Nam (2025). Luật Trí tuệ nhân tạo năm 2025.',
+          'Chính phủ Việt Nam (2026). Nghị định số 142/2026/NĐ-CP quy định chi tiết một số điều của Luật Trí tuệ nhân tạo và Khung đạo đức AI quốc gia 2026.'
+        ]
+      },
+      23: {
+        id: 23,
+        topicId: 'health',
+        title: 'Gánh nặng bệnh lao toàn cầu theo Báo cáo Thống kê Y tế Thế giới 2026 (WHO)',
+        location: 'Toàn cầu',
+        keyStat: '10,7 triệu ca mắc lao mới | Tỷ lệ 131 ca trên 100.000 dân (WHO World Health Statistics 2026).',
+        paragraphs: [
+          'Dù y học hiện đại đã có phác đồ điều trị hiệu quả từ nhiều thập kỷ trước, bệnh lao (Tuberculosis — TB) vẫn tiếp tục là một trong những tác nhân truyền nhiễm gây tử vong hàng đầu thế giới. Theo Báo cáo Thống kê Y tế Thế giới năm 2026 của Tổ chức Y tế Thế giới (WHO World Health Statistics 2026), toàn cầu vẫn ghi nhận khoảng 10,7 triệu ca mắc lao mới, tương ứng với tỷ lệ mắc khoảng 131 ca trên 100.000 dân. Sự dai dẳng của căn bệnh này gắn liền với tình trạng suy dinh dưỡng, điều kiện sống chật chội, tiểu đường, hút thuốc lá và đặc biệt là sự xuất hiện của các chủng lao kháng đa thuốc (MDR-TB).',
+          'WHO nhấn mạnh rằng tiến độ giảm tỷ lệ mắc lao toàn cầu hiện vẫn chậm hơn nhiều so với mục tiêu của Chiến lược Chấm dứt Bệnh lao (End TB Strategy) vào năm 2030. Vì vậy, ngoài việc phát triển vắc-xin thế hệ mới, việc phát hiện sớm tại tuyến y tế cơ sở và đảm bảo bệnh nhân tuân thủ đủ liệu trình điều trị vẫn là tuyến phòng thủ quan trọng nhất.'
+        ],
+        references: [
+          'World Health Organization (2026). World Health Statistics 2026: Monitoring Health for the SDGs, Sustainable Development Goals. Geneva: WHO.'
+        ]
+      },
+      24: {
+        id: 24,
+        topicId: 'health',
+        title: 'Tình trạng thiếu máu ở phụ nữ tuổi 15–49: Con số báo động 605 triệu người (WHO 2026)',
+        location: 'Toàn cầu',
+        keyStat: '605 triệu phụ nữ (15–49 tuổi) bị thiếu máu toàn cầu — tăng mạnh từ mức 506 triệu người năm 2012 (WHO 2026).',
+        paragraphs: [
+          'Thiếu máu ở phụ nữ trong độ tuổi sinh sản (15–49 tuổi) là một cuộc khủng hoảng sức khỏe cộng đồng âm thầm nhưng có tác động sâu rộng đến năng suất lao động và sức khỏe thế hệ tương lai. Báo cáo Thống kê Y tế Thế giới 2026 của WHO (World Health Statistics 2026) ghi nhận khoảng 605 triệu phụ nữ trong độ tuổi 15–49 trên toàn cầu đang sống chung với tình trạng thiếu máu — tăng đáng kể so với con số 506 triệu người được thống kê vào năm 2012. Nguyên nhân phổ biến nhất là thiếu sắt trong khẩu phần ăn, kết hợp với các bệnh lý nhiễm trùng, ký sinh trùng và hạn chế tiếp cận dịch vụ chăm sóc sức khỏe sinh sản ở các quốc gia thu nhập thấp và trung bình.',
+          'Dữ liệu này cho thấy thế giới đang đi lệch hướng so với mục tiêu toàn cầu về giảm một nửa tỷ lệ thiếu máu ở phụ nữ vào năm 2030. Giải quyết bài toán này đòi hỏi sự kết hợp đồng bộ giữa cải thiện an ninh dinh dưỡng, bổ sung vi chất sắt – axit folic và nâng cao nhận thức về khám sức khỏe định kỳ.'
+        ],
+        references: [
+          'World Health Organization (2026). World Health Statistics 2026: Monitoring Health for the SDGs. Geneva: WHO.'
+        ]
+      },
+      25: {
+        id: 25,
+        topicId: 'health',
+        title: 'Ô nhiễm không khí và 6,6 triệu ca tử vong có thể phòng ngừa mỗi năm (WHO 2026)',
+        location: 'Toàn cầu',
+        keyStat: '6,6 triệu ca tử vong liên quan đến ô nhiễm không khí & bụi mịn PM2.5 mỗi năm (WHO World Health Statistics 2026).',
+        paragraphs: [
+          'Ô nhiễm không khí — bao gồm cả ô nhiễm không khí xung quanh (đô thị, công nghiệp, giao thông) và ô nhiễm không khí trong nhà — hiện là yếu tố nguy cơ môi trường lớn nhất đối với sức khỏe con người. Theo Báo cáo Thống kê Y tế Thế giới 2026 của WHO, khoảng 6,6 triệu ca tử vong trên toàn cầu mỗi năm có liên hệ trực tiếp đến phơi nhiễm bụi mịn (PM2.5) và không khí ô nhiễm, chủ yếu thông qua các bệnh lý không lây nhiễm như đột quỵ, thiếu máu cơ tim, bệnh phổi tắc nghẽn mạn tính (COPD) và ung thư phổi.',
+          'Đáng chú ý, gánh nặng tử vong do bụi mịn phân bố không đồng đều, tập trung nặng nề nhất tại các đô thị đang công nghiệp hóa nhanh ở châu Á và châu Phi. Trong khi các chính phủ cần chuyển dịch sang năng lượng sạch và giao thông công cộng, mỗi cá nhân sống tại đô thị lớn cần chủ động theo dõi chỉ số chất lượng không khí (AQI), sử dụng khẩu trang lọc bụi mịn đạt chuẩn và giữ không gian sống thông thoáng, sạch bụi.'
+        ],
+        references: [
+          'World Health Organization (2026). World Health Statistics 2026: Monitoring Health for the SDGs. Geneva: WHO.'
+        ]
+      },
+      26: {
+        id: 26,
+        topicId: 'law',
+        title: 'Độ tuổi chịu trách nhiệm hình sự và giới hạn 28 tội danh tại Việt Nam',
+        location: 'Việt Nam',
+        keyStat: 'Từ đủ 16 tuổi: mọi tội phạm | 14 đến dưới 16 tuổi: 28 tội danh rất/đặc biệt nghiêm trọng (Điều 12 BLHS).',
+        paragraphs: [
+          'Theo Điều 12 Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017), người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm, trừ những tội phạm mà Bộ luật có quy định khác. Đối với nhóm người từ đủ 14 tuổi đến dưới 16 tuổi, pháp luật chỉ truy cứu trách nhiệm hình sự về tội phạm rất nghiêm trọng và tội phạm đặc biệt nghiêm trọng trong phạm vi 28 tội danh cụ thể như giết người (Điều 123), cố ý gây thương tích (Điều 134) hay hiếp dâm (Điều 141).',
+          'Việc miễn trừ trách nhiệm hình sự ở các tội ít nghiêm trọng cho nhóm dưới 16 tuổi không đồng nghĩa với việc hành vi sai phạm bị bỏ qua, bởi các biện pháp xử lý hành chính và giáo dục bắt buộc vẫn được áp dụng nhằm ngăn ngừa tái phạm.'
+        ],
+        references: [
+          'Quốc hội Việt Nam (2015, sửa đổi 2017). Bộ luật Hình sự số 100/2015/QH13, Điều 12.'
+        ]
+      },
+      27: {
+        id: 27,
+        topicId: 'law',
+        title: 'Phân định tài sản chung và tài sản riêng trong hôn nhân',
+        location: 'Việt Nam',
+        keyStat: 'Không chứng minh được tài sản riêng → Mặc định là tài sản chung (Khoản 3, Điều 33 Luật HN&GĐ 2014).',
+        paragraphs: [
+          'Theo Điều 33 Luật Hôn nhân và Gia đình 2014, tài sản chung của vợ chồng thuộc sở hữu chung hợp nhất, bao gồm tài sản do vợ, chồng tạo ra và thu nhập hợp pháp trong thời kỳ hôn nhân. Khoản 3 Điều 33 quy định nguyên tắc suy đoán pháp lý rất chặt chẽ: nếu không có căn cứ chứng minh tài sản đang tranh chấp là tài sản riêng thì tài sản đó mặc nhiên được coi là tài sản chung.',
+          'Trong khi đó, Điều 43 xác định tài sản riêng gồm tài sản có trước khi kết hôn, tài sản được thừa kế riêng hoặc tặng cho riêng. Lưu giữ chứng từ pháp lý rõ ràng là cơ chế quản trị rủi ro cần thiết.'
+        ],
+        references: [
+          'Quốc hội Việt Nam (2014). Luật Hôn nhân và Gia đình số 52/2014/QH13, Điều 33 và Điều 43.'
+        ]
+      },
+      28: {
+        id: 28,
+        topicId: 'law',
+        title: 'Luật Đất đai 2024: Bãi bỏ khung giá đất và tiến tới giá thị trường',
+        location: 'Việt Nam',
+        keyStat: 'Bãi bỏ Nghị định 96/2019/NĐ-CP về khung giá đất | Áp dụng Bảng giá đất sát dữ liệu thị trường.',
+        paragraphs: [
+          'Luật Đất đai 2024 chính thức bãi bỏ cơ chế "khung giá đất" 5 năm một lần để tiến tới áp dụng Bảng giá đất thống nhất, cập nhật sát dữ liệu giao dịch thực tế trên thị trường. Bảng giá đất mới là căn cứ trực tiếp tính tiền sử dụng đất, thuế chuyển nhượng và mức bồi thường khi Nhà nước thu hồi đất.',
+          'Cải cách này giúp giảm tình trạng "hai giá" và tăng công bằng khi thu hồi đất, nhưng cũng đặt ra thách thức ngắn hạn khi nghĩa vụ tài chính về đất đai của hộ gia đình và doanh nghiệp có xu hướng tăng lên.'
+        ],
+        references: [
+          'Quốc hội Việt Nam (2024). Luật Đất đai số 31/2024/QH15, Điều 159 và Điều 252.'
+        ]
+      },
+      29: {
+        id: 29,
+        topicId: 'geopolitics',
+        title: 'Chi tiêu quân sự toàn cầu chạm mốc kỷ lục 2,9 nghìn tỷ USD (SIPRI 2026)',
+        location: 'Toàn cầu',
+        keyStat: '2,9 nghìn tỷ USD (2,5% GDP toàn cầu) | Tăng 11 năm liên tiếp | Top 5 chiếm 58% tổng chi tiêu.',
+        paragraphs: [
+          'Theo Niên giám SIPRI 2026, tổng chi tiêu quân sự toàn cầu tăng năm thứ 11 liên tiếp, đạt mức kỷ lục 2,9 nghìn tỷ USD (tương đương 2,5% GDP toàn cầu). Châu Âu tăng 14% lên 864 tỷ USD và châu Á – Thái Bình Dương tăng 8,1% lên 681 tỷ USD. Năm nước chi tiêu lớn nhất (Mỹ, Trung Quốc, Nga, Đức, Ấn Độ) chiếm 58% tổng ngân sách quốc phòng thế giới.',
+          'Làn sóng tái vũ trang kéo dài này đang tạo áp lực lớn lên không gian tài khóa vốn cần thiết cho giáo dục, y tế và chuyển đổi xanh.'
+        ],
+        references: [
+          'SIPRI (2026). SIPRI Yearbook 2026 — Chapter 5: Military expenditure. Stockholm International Peace Research Institute.'
+        ]
+      },
+      30: {
+        id: 30,
+        topicId: 'geopolitics',
+        title: 'Kinh tế – Chính trị thế giới năm 2026: Chống chịu dưới sức ép (IMF)',
+        location: 'Toàn cầu',
+        keyStat: 'Tăng trưởng toàn cầu 2026: 3,1% | Các nền kinh tế mới nổi: 3,7% | Kinh tế phát triển: 2,1% (IMF 10/2026).',
+        paragraphs: [
+          'Theo Báo cáo Triển vọng Kinh tế Thế giới tháng 10/2026 của IMF, tăng trưởng toàn cầu chậm lại ở mức 3,1% trong năm 2026. Dù đầu tư hạ tầng AI giúp giảm nhẹ thiệt hại từ đứt gãy địa chính trị, thế giới vẫn đối mặt với rào cản thương mại và nợ công cao.',
+          'IMF nhấn mạnh các chính phủ buộc phải tái thiết không gian tài khóa và cải cách thể chế để nâng cao năng suất thực chất thay vì tiếp tục dựa vào nợ vay.'
+        ],
+        references: [
+          'International Monetary Fund (October 2026). World Economic Outlook: Resilience Under Strain, Urgent Choices.'
+        ]
+      },
+      31: {
+        id: 31,
+        topicId: 'education',
+        title: 'Tư duy phát triển (Growth Mindset): Giá trị thực và những hiểu lầm phổ biến',
+        location: 'Toàn cầu',
+        keyStat: 'Phân tích tổng hợp 273 nghiên cứu (365.915 người): tác động chung khiêm tốn (r = 0,10), hiệu quả rõ ở nhóm yếu thế.',
+        paragraphs: [
+          'Phân tích tổng hợp của Victoria Sisk và cộng sự (2018) trên 273 nghiên cứu (365.915 người) cho thấy mối tương quan tổng thể giữa tư duy phát triển (Carol Dweck) và điểm số khá khiêm tốn (r = 0,10), nhưng mang lại lợi ích rõ rệt nhất cho nhóm học sinh gặp khó khăn kinh tế hoặc có nguy cơ học kém.',
+          'Giá trị thực sự của tư duy phát triển nằm ở việc coi lỗi sai là dữ liệu phản hồi để điều chỉnh chiến lược học tập thay vì bằng chứng cho thấy mình kém thông minh.'
+        ],
+        references: [
+          'Sisk, V. F., et al. (2018). To what extent and under which circumstances are growth mind-sets important to academic achievement? Psychological Science, 29(4), 549–571.'
+        ]
+      },
+      32: {
+        id: 32,
+        topicId: 'travel',
+        title: 'Hang Sơn Đoòng và mô hình du lịch thám hiểm giới hạn bảo tồn',
+        location: 'Việt Nam - Quảng Bình',
+        keyStat: 'Dài gần 9 km, vòm hang cao tới 200m, rộng 150m; giới hạn khoảng 1.000 du khách/năm để bảo tồn.',
+        paragraphs: [
+          'Nằm trong Vườn quốc gia Phong Nha – Kẻ Bàng (Quảng Bình), hang Sơn Đoòng được Hiệp hội Nghiên cứu Hang động Hoàng gia Anh (BCRA) công bố là hang động tự nhiên lớn nhất thế giới. Thay vì mở cửa đại trà, địa phương áp dụng mô hình du lịch thám hiểm giới hạn khoảng 1.000 du khách mỗi năm và đóng cửa hoàn toàn vào mùa mưa lũ.',
+          'Mô hình này vừa tạo sinh kế bền vững cho hàng trăm người dân địa phương làm porter, vừa bảo vệ nguyên vẹn hệ sinh thái hàng triệu năm.'
+        ],
+        references: [
+          'British Cave Research Association (BCRA) (2009–2010). Hang Son Doong Survey, Quang Binh.',
+          'UNESCO World Heritage Centre. Phong Nha–Ke Bang National Park Conservation Reports.'
+        ]
+      },
+      33: {
+        "id": 33,
+        "topicId": "health",
+        "title": "Ít vận động: gần một phần ba người trưởng thành chưa đạt mức tối thiểu",
+        "location": "Toàn cầu",
+        "keyStat": "31% người trưởng thành (khoảng 1,8 tỷ) không đạt mức vận động khuyến nghị năm 2022 (WHO).",
+        "paragraphs": [
+          "WHO khuyến nghị người trưởng thành vận động ít nhất 150 phút cường độ vừa hoặc 75 phút cường độ mạnh mỗi tuần. Năm 2022 có khoảng 31% người trưởng thành không đạt mức này, tăng khoảng 5 điểm phần trăm so với 2010; ở thanh thiếu niên tỷ lệ lên tới khoảng 80%. Ít vận động liên quan đến nguy cơ cao hơn về bệnh tim mạch, tiểu đường týp 2 và một số ung thư. Cách bắt đầu thực tế cho người học nhiều: đi bộ nhanh khoảng 20–25 phút mỗi ngày là đã xấp xỉ mốc 150 phút mỗi tuần."
+        ],
+        "references": [
+          "World Health Organization (26/06/2024). Nearly 1.8 billion adults at risk of disease from not doing enough physical activity.",
+          "World Health Organization. Physical activity (Fact sheet)."
+        ]
+      },
+      34: {
+        "id": 34,
+        "topicId": "ethics",
+        "title": "Bắt nạt trên mạng: khi lời nói ẩn sau màn hình",
+        "location": "Toàn cầu",
+        "keyStat": "1/3 người trẻ được hỏi ở 30 nước từng bị bắt nạt trực tuyến; tại Việt Nam là 21% (UNICEF, 2019).",
+        "paragraphs": [
+          "Cuộc thăm dò U-Report của UNICEF năm 2019 với hơn 170.000 người trẻ tại 30 quốc gia cho thấy cứ ba người thì có một người cho biết từng là nạn nhân bắt nạt trên mạng. Tại Việt Nam tỷ lệ này là 21%, và khoảng 75% không biết đường dây hay dịch vụ nào có thể giúp mình. Đây là khảo sát tự nguyện qua tin nhắn nên không đại diện cho toàn bộ người trẻ. Khi bị bắt nạt: lưu bằng chứng, chặn và báo cáo tài khoản, nói với người lớn tin cậy; ở Việt Nam có thể gọi Tổng đài bảo vệ trẻ em 111."
+        ],
+        "references": [
+          "UNICEF (04/09/2019). UNICEF poll: More than a third of young people in 30 countries report being a victim of online bullying.",
+          "UNICEF Viet Nam (2019). Thông cáo kết quả khảo sát U-Report về bắt nạt trực tuyến."
+        ]
+      },
+      35: {
+        "id": 35,
+        "topicId": "geopolitics",
+        "title": "UNCLOS 1982 — “Hiến pháp của đại dương”",
+        "location": "Toàn cầu",
+        "keyStat": "Thông qua ngày 10/12/1982, hiệu lực từ 16/11/1994, hơn 170 bên tham gia.",
+        "paragraphs": [
+          "Công ước Liên Hợp Quốc về Luật Biển (UNCLOS) đặt ra khung pháp lý cho các hoạt động trên biển: lãnh hải rộng tối đa 12 hải lý, vùng đặc quyền kinh tế tối đa 200 hải lý, quyền tự do hàng hải và cơ chế giải quyết tranh chấp, trong đó có Tòa án Quốc tế về Luật Biển. Việt Nam đã phê chuẩn Công ước năm 1994. Giới hạn cần nhớ: luật tạo ra chuẩn mực và cơ chế phán xử, nhưng việc thực thi vẫn phụ thuộc nhiều vào thiện chí và tương quan giữa các quốc gia."
+        ],
+        "references": [
+          "United Nations (1982). United Nations Convention on the Law of the Sea.",
+          "Quốc hội Việt Nam (1994). Nghị quyết phê chuẩn Công ước Liên Hợp Quốc về Luật Biển 1982."
+        ]
+      },
+      36: {
+        "id": 36,
+        "topicId": "travel",
+        "title": "Du lịch quốc tế 2025 lập kỷ lục mới",
+        "location": "Toàn cầu",
+        "keyStat": "Khoảng 1,52 tỷ lượt khách quốc tế năm 2025, tăng 4% so với 2024 (UN Tourism).",
+        "paragraphs": [
+          "Theo UN Tourism, năm 2025 thế giới đón khoảng 1,52 tỷ lượt khách du lịch quốc tế nghỉ qua đêm, nhiều hơn gần 60 triệu lượt so với 2024. Châu Âu dẫn đầu với 793 triệu lượt, còn châu Phi tăng nhanh (8%). Đây là số lượt đến chứ không phải số người, vì một người có thể đi nhiều lần. Kỷ lục này mang lại thu nhập lớn nhưng cũng làm bài toán quá tải ở các điểm đến nổi tiếng (xem ngăn về Venice) thêm cấp thiết."
+        ],
+        "references": [
+          "UN Tourism (20/01/2026). International tourist arrivals up 4% in 2025 reflecting strong travel demand around the world."
+        ]
+      },
+      37: {
+        "id": 37,
+        "topicId": "behavior",
+        "title": "Ngụy biện lập kế hoạch: vì sao bạn luôn đánh giá thấp thời gian cần làm",
+        "location": "Toàn cầu",
+        "keyStat": "Sinh viên dự đoán xong luận văn trong 33,9 ngày, thực tế mất 55,5 ngày; chỉ khoảng 30% đúng hẹn.",
+        "paragraphs": [
+          "Ngụy biện lập kế hoạch (planning fallacy) là xu hướng tin rằng lần này mình sẽ làm nhanh hơn, dù biết những lần trước thường trễ. Trong nghiên cứu của Buehler, Griffin và Ross (1994), 37 sinh viên tâm lý dự đoán thời gian hoàn thành luận văn trung bình 33,9 ngày nhưng thực tế mất 55,5 ngày. Mẫu nhỏ và là sinh viên nên con số cụ thể không áp dụng cho mọi người, nhưng cách khắc phục thì dễ thử: trước khi lên lịch ôn, hãy xem lần gần nhất một việc tương tự đã mất bao lâu, lấy đó làm mốc rồi mới điều chỉnh."
+        ],
+        "references": [
+          "Buehler, R., Griffin, D., & Ross, M. (1994). Exploring the “planning fallacy”: Why people underestimate their task completion times. Journal of Personality and Social Psychology, 67(3), 366–381."
+        ]
+      },
+      38: {
+        "id": 38,
+        "topicId": "crime",
+        "title": "Điều gì răn đe tội phạm tốt hơn: án nặng hay khả năng bị bắt?",
+        "location": "Toàn cầu",
+        "keyStat": "Bằng chứng: khả năng bị bắt giữ răn đe nhất quán hơn mức độ nặng của hình phạt (Nagin, 2013).",
+        "paragraphs": [
+          "Nhiều người cho rằng cứ tăng án là tội phạm sẽ giảm. Tổng quan của Daniel Nagin (2013) kết luận rằng tính chắc chắn của việc bị bắt có tác dụng răn đe rõ ràng hơn nhiều so với độ nặng của hình phạt, và việc kéo dài thêm những bản án vốn đã dài chỉ mang lại hiệu quả răn đe rất khiêm tốn. Bằng chứng chủ yếu đến từ các nước phương Tây, đặc biệt là Hoa Kỳ, nên cần thận trọng khi áp dụng cho bối cảnh khác."
+        ],
+        "references": [
+          "Nagin, D. S. (2013). Deterrence in the Twenty-First Century. Crime and Justice, 42, 199–263.",
+          "National Institute of Justice (2016). Five Things About Deterrence."
+        ],
+        "psychologyAnalysis": "Một cách giải thích là người sắp vi phạm thường nghĩ về việc “mình có bị phát hiện không” nhiều hơn là chi tiết khung hình phạt, mà nhiều người cũng không nắm rõ. Khi tin rằng mình sẽ thoát, một hình phạt nặng nhưng xa vời khó tác động đến quyết định trước mắt."
+      },
+      39: {
+        "id": 39,
+        "topicId": "eq",
+        "title": "Dạy kỹ năng cảm xúc – xã hội ở trường có giúp học tốt hơn?",
+        "location": "Toàn cầu",
+        "keyStat": "213 chương trình, 270.034 học sinh: thành tích học tập cao hơn tương đương 11 điểm phân vị (Durlak và cộng sự, 2011).",
+        "paragraphs": [
+          "Học tập cảm xúc – xã hội (SEL) rèn cho học sinh khả năng nhận biết và điều chỉnh cảm xúc, hợp tác và ra quyết định. Phân tích tổng hợp của Durlak và cộng sự trên 213 chương trình học đường cho thấy nhóm tham gia cải thiện kỹ năng, thái độ, hành vi và đạt mức tăng thành tích tương đương 11 điểm phân vị so với nhóm đối chứng. Chất lượng triển khai có ảnh hưởng lớn đến kết quả, và nghiên cứu đo chương trình có tổ chức, không phải việc tự đọc vài mẹo EQ."
+        ],
+        "references": [
+          "Durlak, J. A., Weissberg, R. P., Dymnicki, A. B., Taylor, R. D., & Schellinger, K. B. (2011). The impact of enhancing students’ social and emotional learning. Child Development, 82(1), 405–432. DOI: 10.1111/j.1467-8624.2010.01564.x."
+        ]
+      },
+      40: {
+        "id": 40,
+        "topicId": "law",
+        "title": "Thử việc: bốn điều người đi làm thêm và sinh viên mới ra trường nên biết",
+        "location": "Việt Nam",
+        "keyStat": "Lương thử việc ít nhất bằng 85% lương của công việc đó (Điều 26 Bộ luật Lao động 2019).",
+        "paragraphs": [
+          "Theo Bộ luật Lao động 2019: (1) chỉ được thử việc một lần cho một công việc; (2) thời gian thử việc tối đa là 180 ngày với người quản lý doanh nghiệp, 60 ngày với công việc cần trình độ cao đẳng trở lên, 30 ngày với công việc cần trình độ trung cấp và 06 ngày làm việc với công việc khác (Điều 25); (3) lương thử việc không thấp hơn 85%; (4) trong thời gian thử việc, mỗi bên có thể hủy thỏa thuận mà không cần báo trước và không phải bồi thường (Điều 27). Hợp đồng dưới 01 tháng thì không áp dụng thử việc (Điều 24)."
+        ],
+        "references": [
+          "Quốc hội Việt Nam (2019). Bộ luật Lao động số 45/2019/QH14, Điều 24–27."
+        ]
+      },
+      41: {
+        "id": 41,
+        "topicId": "history",
+        "title": "Hangul: bảng chữ cái có người sáng tạo và lời giải thích đi kèm",
+        "location": "Hàn Quốc",
+        "keyStat": "Vua Sejong sáng tạo năm 1443, công bố năm 1446; bản Huấn dân chính âm được UNESCO ghi danh năm 1997.",
+        "paragraphs": [
+          "Trước Hangul, việc ghi chép ở Triều Tiên chủ yếu dựa vào chữ Hán, vốn khó học với dân thường. Vua Sejong tạo ra bảng chữ mới năm 1443 và công bố năm 1446 dưới tên Huấn dân chính âm, nghĩa là “âm đúng để dạy dân”. Tài liệu giải thích nguyên lý của chữ viết được UNESCO đưa vào chương trình Ký ức Thế giới năm 1997. Chữ mới không thay thế chữ Hán ngay: phải nhiều thế kỷ sau Hangul mới trở thành chữ viết chính thống."
+        ],
+        "references": [
+          "UNESCO Memory of the World Register (1997). The Hunmin Chongum Manuscript."
+        ]
+      },
+      42: {
+        "id": 42,
+        "topicId": "education",
+        "title": "Hiệu ứng giãn cách: học chia nhỏ thắng học dồn",
+        "location": "Toàn cầu",
+        "keyStat": "Tổng hợp 839 phép đo trong 317 thí nghiệm: khoảng cách ôn nên dài hơn khi cần nhớ lâu hơn (Cepeda và cộng sự, 2006).",
+        "paragraphs": [
+          "Cùng một lượng thời gian, chia thành nhiều buổi cách nhau thường giúp nhớ lâu hơn là dồn vào một buổi. Phân tích của Cepeda và cộng sự còn cho thấy không có một khoảng cách ôn “chuẩn”: thời điểm cần nhớ càng xa thì khoảng nghỉ giữa các lần ôn nên càng dài. Nghiên cứu tập trung vào nhớ lại thông tin bằng lời, nên với môn cần giải bài như Toán, Lý, hãy kết hợp giãn cách với làm đề và tự kiểm tra."
+        ],
+        "references": [
+          "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks. Psychological Bulletin, 132(3), 354–380. DOI: 10.1037/0033-2909.132.3.354."
+        ]
+      },
+      43: {
+        "id": 43,
+        "topicId": "economy",
+        "title": "Cả thế giới hiểu về tiền đến đâu?",
+        "location": "Toàn cầu",
+        "keyStat": "Chỉ khoảng 1/3 (33%) người trưởng thành đạt chuẩn hiểu biết tài chính cơ bản (S&P Global FinLit, dữ liệu 2014).",
+        "paragraphs": [
+          "Khảo sát S&P Global FinLit phỏng vấn hơn 150.000 người trưởng thành ở hơn 140 nền kinh tế về bốn khái niệm: tính toán, lãi kép, lạm phát và đa dạng hóa rủi ro. Người trả lời đúng ít nhất ba trong bốn nhóm được xem là có hiểu biết tài chính, và chỉ khoảng một phần ba đạt. Dữ liệu thu năm 2014 nên không phản ánh tình hình hiện nay. Tự kiểm tra nhanh: nếu thu nhập và giá cả cùng tăng gấp đôi, sức mua của bạn có đổi không? (Không đổi.)"
+        ],
+        "references": [
+          "Klapper, L., Lusardi, A., & van Oudheusden, P. (2015). Financial Literacy Around the World: Insights from the S&P Global FinLit Survey."
+        ]
+      },
+      44: {
+        "id": 44,
+        "topicId": "tech",
+        "title": "AlphaFold và giải Nobel Hóa học 2024",
+        "location": "Toàn cầu",
+        "keyStat": "AlphaFold2 dự đoán cấu trúc của gần như toàn bộ khoảng 200 triệu protein đã biết.",
+        "paragraphs": [
+          "Hình dạng ba chiều của protein quyết định chức năng của nó, nhưng dự đoán hình dạng từ chuỗi axit amin là bài toán khó suốt khoảng 50 năm. Năm 2020, Demis Hassabis và John Jumper giới thiệu AlphaFold2; công trình này giúp họ nhận một nửa giải Nobel Hóa học 2024, nửa còn lại thuộc về David Baker nhờ thiết kế protein bằng máy tính. Dự đoán của mô hình có độ tin cậy khác nhau giữa các vùng và không thay thế hoàn toàn thí nghiệm."
+        ],
+        "references": [
+          "The Royal Swedish Academy of Sciences (09/10/2024). Press release: The Nobel Prize in Chemistry 2024."
+        ]
+      },
+      45: {
+        "id": 45,
+        "topicId": "health",
+        "title": "Tăng huyết áp: 1,4 tỷ người mắc, chỉ khoảng 1/5 kiểm soát được",
+        "location": "Toàn cầu",
+        "keyStat": "1,4 tỷ người mắc tăng huyết áp năm 2024; hơn một phần năm một chút kiểm soát được (WHO, 2025).",
+        "paragraphs": [
+          "Tăng huyết áp thường không có triệu chứng nhưng là nguyên nhân hàng đầu gây nhồi máu cơ tim, đột quỵ, bệnh thận mạn và sa sút trí tuệ. Báo cáo toàn cầu lần thứ hai của WHO cho thấy 1,4 tỷ người mắc trong năm 2024, nhưng chỉ hơn một phần năm một chút kiểm soát được bằng thuốc hoặc thay đổi lối sống. Ngưỡng chẩn đoán thường dùng là từ 140/90 mmHg, đo trong hai ngày khác nhau. Người trẻ cũng nên đo định kỳ, nhất là khi gia đình có người mắc; việc chẩn đoán cần bác sĩ."
+        ],
+        "references": [
+          "World Health Organization (2025). Global report on hypertension 2025: High stakes — turning evidence into action."
+        ]
+      },
+      46: {
+        "id": 46,
+        "topicId": "ethics",
+        "title": "Vì sao tin giả lan nhanh hơn tin thật?",
+        "location": "Toàn cầu",
+        "keyStat": "Tin sai có khả năng được đăng lại cao hơn 70% so với tin đúng trên Twitter (Vosoughi và cộng sự, 2018).",
+        "paragraphs": [
+          "Ba nhà nghiên cứu MIT phân tích khoảng 126.000 chuỗi lan truyền tin trên Twitter giai đoạn 2006–2017 và thấy tin sai đi xa, nhanh và rộng hơn tin đúng. Tin sai thường mới lạ hơn và gợi ngạc nhiên, sợ hãi, ghê tởm; bot lan truyền cả hai loại với tốc độ như nhau, nên khác biệt chủ yếu do con người. Kết quả chỉ áp dụng cho các tin đã được tổ chức kiểm chứng xem xét trên một nền tảng. Thói quen nên có: thấy tin gây sốc thì tìm nguồn gốc trước khi chia sẻ."
+        ],
+        "references": [
+          "Vosoughi, S., Roy, D., & Aral, S. (2018). The spread of true and false news online. Science, 359(6380), 1146–1151. DOI: 10.1126/science.aap9559."
+        ]
+      },
+      47: {
+        "id": 47,
+        "topicId": "geopolitics",
+        "title": "117,8 triệu người phải rời bỏ nhà cửa",
+        "location": "Toàn cầu",
+        "keyStat": "Cuối 2025: 117,8 triệu người bị buộc di dời, giảm 5,4 triệu so với 2024 (UNHCR).",
+        "paragraphs": [
+          "Theo báo cáo Global Trends của UNHCR, cuối năm 2025 thế giới có 117,8 triệu người phải di dời do bức hại, xung đột và bạo lực, tức cứ 70 người thì có một người. Trong đó có 68,7 triệu người di dời trong nước và 41,6 triệu người tị nạn. Đây là lần giảm đầu tiên sau mười năm, nhưng con số giảm không đồng nghĩa khủng hoảng đã hết: UNHCR lưu ý nhiều trường hợp trở về diễn ra trong điều kiện bị ép buộc hoặc thiếu an toàn."
+        ],
+        "references": [
+          "UNHCR (June 2026). Global Trends: Forced Displacement in 2025."
+        ]
+      },
+      48: {
+        "id": 48,
+        "topicId": "travel",
+        "title": "Bhutan: du lịch “giá trị cao, số lượng ít”",
+        "location": "Bhutan",
+        "keyStat": "Phí Phát triển Bền vững: 100 USD mỗi người lớn mỗi đêm (giảm 50% so với mức 200 USD).",
+        "paragraphs": [
+          "Thay vì chạy theo số lượng khách, Bhutan thu Phí Phát triển Bền vững (SDF) theo từng đêm lưu trú để tài trợ y tế, giáo dục và bảo tồn môi trường. Phần lớn khách người lớn trả 100 USD mỗi đêm, chưa gồm ăn ở và đi lại; khách Ấn Độ áp dụng mức riêng. Ưu đãi ban đầu có hạn đến 31/08/2027 và đã có tin gia hạn đến 2029, nên hãy kiểm tra trên cổng chính thức trước khi đi. Đổi lại, mức phí này khiến du khách ngân sách thấp khó tiếp cận."
+        ],
+        "references": [
+          "Department of Tourism Bhutan. Thông tin chính thức về Sustainable Development Fee (SDF)."
+        ]
+      },
+      49: {
+        "id": 49,
+        "topicId": "behavior",
+        "title": "“Tiết kiệm nhiều hơn vào ngày mai”: dùng tâm lý để quản lý dòng tiền",
+        "location": "Hoa Kỳ",
+        "keyStat": "Tỷ lệ tiết kiệm của người tham gia tăng từ 3,5% lên 13,6% sau 40 tháng (Thaler & Benartzi, 2004).",
+        "paragraphs": [
+          "Nhiều người muốn tiết kiệm nhưng ngại cắt chi tiêu ngay hôm nay. Chương trình Save More Tomorrow cho người lao động cam kết trước: mỗi lần được tăng lương, một phần khoản tăng tự động chuyển vào quỹ hưu trí, nên tiền lương mang về không bị giảm. Trong đợt triển khai đầu tiên, 78% người được mời đã tham gia, 80% còn ở lại qua lần tăng lương thứ tư. Người tham gia là tự nguyện nên kết quả không chứng minh ai cũng đạt được như vậy. Áp dụng cho bạn: hẹn trước rằng mỗi khi có thêm thu nhập, một nửa phần thêm sẽ tự chuyển sang tài khoản tiết kiệm."
+        ],
+        "references": [
+          "Thaler, R. H., & Benartzi, S. (2004). Save More Tomorrow: Using behavioral economics to increase employee saving. Journal of Political Economy, 112(S1), S164–S187."
+        ]
+      },
+      50: {
+        "id": 50,
+        "topicId": "crime",
+        "title": "Ký ức nhân chứng có thể bị một câu hỏi làm thay đổi",
+        "location": "Hoa Kỳ",
+        "keyStat": "Chỉ đổi động từ: tốc độ ước tính từ 31,8 đến 40,8 dặm/giờ (Loftus & Palmer, 1974).",
+        "paragraphs": [
+          "Loftus và Palmer cho sinh viên xem phim về tai nạn xe rồi hỏi tốc độ. Câu hỏi dùng từ “đâm sầm” (smashed) cho ước tính trung bình 40,8 dặm/giờ, còn “chạm” (contacted) chỉ 31,8. Ở thí nghiệm thứ hai, một tuần sau, 16/50 người nhóm “đâm sầm” nói đã thấy kính vỡ, so với 7/50 ở nhóm “va” (hit), dù phim không hề có kính vỡ. Thí nghiệm dùng phim trong phòng nghiên cứu, khác với việc chứng kiến thật, nên không có nghĩa mọi lời khai đều sai."
+        ],
+        "references": [
+          "Loftus, E. F., & Palmer, J. C. (1974). Reconstruction of automobile destruction: An example of the interaction between language and memory. Journal of Verbal Learning and Verbal Behavior, 13(5), 585–589."
+        ],
+        "psychologyAnalysis": "Ký ức không phát lại như video mà được dựng lại mỗi lần nhớ, nên thông tin đến sau (kể cả cách đặt câu hỏi) có thể trộn vào. Vì vậy câu hỏi trung tính, không gợi ý, rất quan trọng khi lấy lời khai."
+      },
+      61: {
+        "id": 61,
+        "topicId": "behavior",
+        "title": "Quản lý thời gian có thật sự hiệu quả?",
+        "location": "Toàn cầu",
+        "keyStat": "Tổng hợp 158 nghiên cứu (hơn 53.000 người): liên hệ ở mức vừa với hiệu suất, học tập và hạnh phúc (Aeon và cộng sự, 2021).",
+        "paragraphs": [
+          "Phân tích tổng hợp của Aeon, Faber và Panaccio cho thấy quản lý thời gian liên quan ở mức vừa phải đến hiệu suất công việc, thành tích học tập và sức khỏe tinh thần. Điều đáng chú ý là mối liên hệ với mức hài lòng cuộc sống mạnh hơn với hài lòng công việc: sắp xếp thời gian không chỉ để làm nhiều hơn mà còn để bớt căng thẳng. Phần lớn là dữ liệu tương quan, nên chưa thể khẳng định lịch đẹp sẽ tự tạo ra điểm cao. Thử đơn giản: mỗi tối chọn ba việc cho ngày mai và đặt giờ cho việc khó nhất."
+        ],
+        "references": [
+          "Aeon, B., Faber, A., & Panaccio, A. (2021). Does time management work? A meta-analysis. PLOS ONE, 16(1), e0245066. DOI: 10.1371/journal.pone.0245066."
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 3. BUILD 300 DRAWERS (1..32 CURATED, 33..300 CLEAN EMPTY ARCHIVE SLOTS)
+    // =========================================================================
+    const STORAGE_KEY = 'tu_300_ngan_academic_v3';
+
+    function getDefaultState() {
+      return {
+        readIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+        likedIds: [1, 3, 7],
+        notes: {
+          1: 'Cần đặt giới hạn thời gian cho ứng dụng video ngắn và không cầm điện thoại trước khi ngủ.'
+        },
+        customDrawers: {}, // User-added or edited drawers persisted in localStorage
+        unlockAll: false,
+        streak: 1,
+        lastActiveDate: new Date().toISOString().split('T')[0]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const today = new Date().toISOString().split('T')[0];
+        if (parsed.lastActiveDate !== today) {
+          parsed.streak = (parsed.streak || 1) + 1;
+          parsed.lastActiveDate = today;
+        }
+        if (!parsed.customDrawers) parsed.customDrawers = {};
+        return parsed;
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Không thể lưu dữ liệu vào trình duyệt.');
+      }
+    }
+    // Deterministic topic assignment for empty slots 33..300 across 12 topics (25 drawers/topic)
+    const TOPIC_ORDER = ['behavior', 'crime', 'eq', 'law', 'history', 'education', 'economy', 'tech', 'health', 'ethics', 'geopolitics', 'travel'];
+
+    function getDrawerData(id) {
+      // 1. User custom override / newly added drawer
+      if (state.customDrawers && state.customDrawers[id]) {
+        return { ...state.customDrawers[id], id, isPopulated: true };
+      }
+      // 2. Built-in verified curated drawer
+      if (CURATED_DRAWERS[id]) {
+        return { ...CURATED_DRAWERS[id], isPopulated: true };
+      }
+      // 3. Clean empty archive slot - NO fabricated text
+      const topicId = TOPIC_ORDER[(id - 1) % 12];
+      return {
+        id,
+        topicId,
+        title: `Ngăn lưu trữ #${id}`,
+        location: null,
+        keyStat: '',
+        paragraphs: [],
+        psychologyAnalysis: '',
+        references: [],
+        isPopulated: false
+      };
+    }
+
+    function getAllDrawers() {
+      const arr = [];
+      for (let i = 1; i <= 300; i++) {
+        arr.push(getDrawerData(i));
+      }
+      return arr;
+    }
+
+    // =========================================================================
+    // 4. UI FILTERS & MODAL STATE
+    // =========================================================================
+    let activeFilter = 'all'; // 'all' | 'unread' | 'liked' | 'curated' | topicId
+    let activeLocation = null;
+    let searchQuery = '';
+    let locationSearchQuery = '';
+    let showLocationBar = false;
+    let currentModalDrawerId = null;
+    let readingTimerInterval = null;
+    let readingSeconds = 0;
+
+    function getNextWaitingId() {
+      for (let i = 1; i <= 300; i++) {
+        if (!state.readIds.includes(i)) return i;
+      }
+      return null;
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto px-4 py-3 rounded-xl bg-[#241912] border border-amber-500/40 text-cream text-xs font-medium shadow-2xl transition-all duration-300';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderHeaderAndProgress() {
+      const drawers = getAllDrawers();
+      const readCount = state.readIds.length;
+      const populatedCount = drawers.filter(d => d.isPopulated).length;
+      const nextId = getNextWaitingId();
+
+      document.getElementById('streak-badge').textContent = `Chuỗi: ${state.streak} ngày`;
+      document.getElementById('progress-text').textContent = nextId
+        ? `Đã đọc ${readCount} trên 300. 1 ngăn đang chờ bạn kéo ra.`
+        : `Chúc mừng! Bạn đã chinh phục trọn vẹn 300 trên 300 ngăn tri thức.`;
+      document.getElementById('curated-count-text').textContent =
+        `Đang lưu trữ ${populatedCount} bài tiểu luận chuẩn nguồn học thuật (có số liệu & tài liệu tham khảo).`;
+
+      // Multicolor progress bar
+      const bar = document.getElementById('multicolor-progress');
+      const sortedRead = [...state.readIds].sort((a, b) => a - b);
+      bar.innerHTML = sortedRead.map(id => {
+        const d = getDrawerData(id);
+        const t = TOPIC_MAP[d.topicId];
+        return `<div style="width: ${100 / 300}%; background-color: ${t.color};" title="Ngăn #${id}: ${t.shortName}"></div>`;
+      }).join('');
+
+      // Unlock all button
+      const unlockBtn = document.getElementById('btn-unlock-all');
+      const unlockLabel = document.getElementById('unlock-all-label');
+      if (state.unlockAll) {
+        unlockLabel.textContent = 'Khoá lại tủ';
+        unlockBtn.className = 'inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-amber-500/20 border border-amber-400/50 text-amber-200 transition';
+      } else {
+        unlockLabel.textContent = 'Mở khoá cả tủ';
+        unlockBtn.className = 'inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium bg-[#1f1813] hover:bg-[#2c2119] border border-[#4a3728] text-cream transition';
+      }
+    }
+
+    function renderFilterPills() {
+      const drawers = getAllDrawers();
+      const populatedCount = drawers.filter(d => d.isPopulated).length;
+      const container = document.getElementById('filter-pills');
+
+      const basePills = [
+        { id: 'all', label: 'Tất cả' },
+        { id: 'unread', label: 'Chưa đọc' },
+        { id: 'liked', label: 'Đã thích' },
+        { id: 'curated', label: `Có tài liệu chuẩn (${populatedCount})` }
+      ];
+
+      let html = basePills.map(p => {
+        const isActive = activeFilter === p.id;
+        return `
+          <button onclick="setFilter('${p.id}')" class="px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium transition border ${
+            isActive
+              ? 'bg-[#2a1f18] text-cream border-cream shadow-sm'
+              : 'bg-[#1a1410] text-[#b8a99a] border-[#33261d] hover:text-cream hover:border-[#523d2e]'
+          }">${p.label}</button>
+        `;
+      }).join('');
+
+      html += TOPICS.map(t => {
+        const isActive = activeFilter === t.id;
+        return `
+          <button onclick="setFilter('${t.id}')"
+            style="background-color: ${t.color}; color: ${t.textColor};"
+            class="px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition ${
+              isActive ? 'ring-2 ring-cream ring-offset-2 ring-offset-espresso scale-[1.03]' : 'opacity-90 hover:opacity-100'
+            }">${t.shortName}</button>
+        `;
+      }).join('');
+
+      container.innerHTML = html;
+    }
+
+    function renderLocationBar() {
+      const bar = document.getElementById('location-bar');
+      const btnMap = document.getElementById('btn-location-map');
+      const activeBadge = document.getElementById('active-location-badge');
+
+      if (showLocationBar) {
+        bar.classList.remove('hidden');
+        btnMap.classList.add('border-amber-400/50', 'bg-amber-500/10');
+      } else {
+        bar.classList.add('hidden');
+        btnMap.classList.remove('border-amber-400/50', 'bg-amber-500/10');
+      }
+
+      if (activeLocation) {
+        activeBadge.textContent = `Đang lọc: ${activeLocation}`;
+        activeBadge.classList.remove('hidden');
+      } else {
+        activeBadge.classList.add('hidden');
+      }
+
+      // Collect dynamic locations from drawers + preset tags
+      const dynamicLocs = new Set(LOCATION_TAGS);
+      getAllDrawers().forEach(d => {
+        if (d.location) dynamicLocs.add(d.location);
+      });
+
+      const q = locationSearchQuery.trim().toLowerCase();
+      const list = ['Tất cả địa điểm', ...Array.from(dynamicLocs)].filter(tag => !q || tag.toLowerCase().includes(q));
+
+      document.getElementById('location-chips').innerHTML = list.map(tag => {
+        const val = tag === 'Tất cả địa điểm' ? null : tag;
+        const isSelected = activeLocation === val;
+        return `
+          <button onclick="setLocationFilter(${val ? `'${escapeAttr(val)}'` : 'null'})" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition border ${
+            isSelected
+              ? 'bg-amber-500 text-espresso border-amber-400 font-semibold'
+              : 'bg-[#120e0b] text-[#c7b8a8] border-[#382a20] hover:border-amber-500/40 hover:text-cream'
+          }">${escapeHtml(tag)}</button>
+        `;
+      }).join('');
+    }
+
+    function isDrawerMatchingFilters(d) {
+      const isRead = state.readIds.includes(d.id);
+      const isLiked = state.likedIds.includes(d.id);
+      const isRevealed = isRead || state.unlockAll;
+
+      if (activeFilter === 'unread' && isRead) return false;
+      if (activeFilter === 'liked' && !isLiked) return false;
+      if (activeFilter === 'curated' && !d.isPopulated) return false;
+      if (!['all', 'unread', 'liked', 'curated'].includes(activeFilter)) {
+        if (!isRevealed && !d.isPopulated) return false;
+        if (d.topicId !== activeFilter) return false;
+      }
+
+      if (activeLocation) {
+        if (!d.location || !d.location.toLowerCase().includes(activeLocation.toLowerCase())) return false;
+      }
+
+      if (searchQuery.trim()) {
+        const q = searchQuery.trim().toLowerCase();
+        const topic = TOPIC_MAP[d.topicId];
+        const haystack = [
+          d.id,
+          d.title,
+          d.location || '',
+          d.keyStat || '',
+          topic.name,
+          ...(d.paragraphs || []),
+          ...(d.references || [])
+        ].join(' ').toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+
+      return true;
+    }
+
+    function renderCabinet() {
+      const grid = document.getElementById('cabinet-grid');
+      const nextId = getNextWaitingId();
+      const hasAnyFilter = activeFilter !== 'all' || Boolean(activeLocation) || Boolean(searchQuery.trim());
+      const drawers = getAllDrawers();
+
+      grid.innerHTML = drawers.map(d => {
+        const isRead = state.readIds.includes(d.id);
+        const isLiked = state.likedIds.includes(d.id);
+        const isNext = !state.unlockAll && d.id === nextId;
+        const isRevealed = isRead || state.unlockAll;
+        const matches = isDrawerMatchingFilters(d);
+        const topic = TOPIC_MAP[d.topicId];
+
+        let styleAttr = '';
+        let classes = 'drawer-cell';
+
+        if (isRevealed) {
+          classes += ' is-opened';
+          if (d.isPopulated) {
+            styleAttr = `background: linear-gradient(180deg, ${topic.color} 0%, ${topic.color}dd 100%); color: ${topic.textColor};`;
+          } else {
+            styleAttr = `background: linear-gradient(180deg, #3c2a1e 0%, #261a12 100%); color: #a89684;`;
+          }
+        } else if (isNext) {
+          classes += ' is-next text-cream';
+        } else {
+          classes += ' text-[#b8a594]';
+        }
+
+        if (hasAnyFilter && !matches) {
+          classes += ' is-dimmed';
+        }
+
+        const heartDot = isLiked
+          ? `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-[#160e09]" title="Đã thích"></span>`
+          : '';
+
+        const curatedDot = (d.isPopulated && !isRevealed && !isNext)
+          ? `<span class="absolute top-1 left-1 w-1.5 h-1.5 rounded-full bg-amber-400/70" title="Có bài chuẩn nguồn"></span>`
+          : '';
+
+        const tooltip = isRevealed
+          ? `Ngăn #${d.id}: ${d.title} (${topic.shortName})`
+          : isNext
+            ? `Ngăn #${d.id}: Đang chờ bạn kéo ra!`
+            : `Ngăn #${d.id}: Đang khoá`;
+
+        return `
+          <button onclick="handleDrawerClick(${d.id})" class="${classes}" style="${styleAttr}" title="${escapeAttr(tooltip)}">
+            ${heartDot}
+            ${curatedDot}
+            <span class="text-[11px] sm:text-xs font-bold leading-none tabular-nums">${d.id}</span>
+            <span class="drawer-handle"></span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderTopicPosters() {
+      const drawers = getAllDrawers();
+      const grid = document.getElementById('topics-poster-grid');
+
+      grid.innerHTML = TOPICS.map(t => {
+        const foundCount = drawers.filter(d => d.topicId === t.id && (state.readIds.includes(d.id) || state.unlockAll) && d.isPopulated).length;
+
+        return `
+          <div onclick="selectTopicFromPoster('${t.id}')" class="poster-card cursor-pointer rounded-xl overflow-hidden flex flex-col border border-white/10 shadow-xl bg-[#1a1410]">
+            <div class="h-44 sm:h-48 w-full overflow-hidden relative bg-black">
+              ${t.svg}
+            </div>
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4" style="background-color: ${t.color}; color: ${t.textColor};">
+              <div class="space-y-2">
+                <h3 class="font-display text-2xl font-extrabold uppercase leading-tight tracking-wide">
+                  ${t.name}
+                </h3>
+                <p class="text-xs sm:text-[13px] leading-snug opacity-90 line-clamp-3">
+                  ${t.desc}
+                </p>
+              </div>
+              <div class="pt-2 border-t border-current/15 flex items-center justify-between text-xs font-semibold">
+                <span>Đã tìm thấy ${foundCount} trên 25</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 opacity-80"></i>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 6. INTERACTIONS & FILTER CONTROLS
+    // =========================================================================
+    function setFilter(filterId) {
+      activeFilter = filterId;
+      if (filterId === 'history' || filterId === 'travel') {
+        showLocationBar = true;
+      } else {
+        activeLocation = null;
+      }
+      renderFilterPills();
+      renderLocationBar();
+      renderCabinet();
+    }
+
+    function selectTopicFromPoster(topicId) {
+      activeFilter = topicId;
+      if (topicId === 'history' || topicId === 'travel') {
+        showLocationBar = true;
+      }
+      renderFilterPills();
+      renderLocationBar();
+      renderCabinet();
+      document.getElementById('cabinet-section').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Đang lọc chủ đề: ${TOPIC_MAP[topicId].shortName}`);
+    }
+
+    function toggleLocationBar() {
+      showLocationBar = !showLocationBar;
+      if (!showLocationBar) activeLocation = null;
+      renderLocationBar();
+      renderCabinet();
+    }
+
+    function setLocationFilter(loc) {
+      activeLocation = loc;
+      renderLocationBar();
+      renderCabinet();
+    }
+
+    function toggleUnlockAll() {
+      state.unlockAll = !state.unlockAll;
+      saveState();
+      renderAll();
+      showToast(state.unlockAll
+        ? 'Đã mở khoá toàn bộ 300 ngăn!'
+        : 'Đã khoá lại các ngăn chưa đọc.');
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderCabinet();
+    }
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      document.getElementById('clear-search-btn').classList.toggle('hidden', !searchQuery.trim());
+      renderCabinet();
+    });
+
+    document.getElementById('location-search-input').addEventListener('input', (e) => {
+      locationSearchQuery = e.target.value;
+      renderLocationBar();
+    });
+
+    // =========================================================================
+    // 7. DEEP READING MODAL
+    // =========================================================================
+    function handleDrawerClick(id) {
+      const isRead = state.readIds.includes(id);
+      const nextId = getNextWaitingId();
+
+      if (!isRead && !state.unlockAll && id !== nextId) {
+        showToast(`Ngăn #${id} đang khoá. Hãy kéo ngăn #${nextId} đang phát sáng hoặc bấm "Mở khoá cả tủ".`);
+        return;
+      }
+
+      if (!isRead && id === nextId) {
+        state.readIds.push(id);
+        saveState();
+        renderAll();
+      }
+
+      openDrawerModal(id);
+    }
+
+    // Subtle highlight for key statistics (percentages, r = ..., d = ..., years, large numbers)
+    function highlightStats(text) {
+      const safe = escapeHtml(text);
+      return safe.replace(
+        /(\b(?:r|d|λ)\s*[=≈]\s*[−-]?\d+(?:[.,]\d+)?|\b\d+(?:[.,]\d+)?%|\b\d{1,3}(?:\.\d{3})+\b)/g,
+        '<span class="stat-hl">$1</span>'
+      );
+    }
+
+    function openDrawerModal(id) {
+      currentModalDrawerId = id;
+      const d = getDrawerData(id);
+      const t = TOPIC_MAP[d.topicId];
+
+      document.getElementById('modal-accent-bar').style.backgroundColor = t.color;
+      document.getElementById('modal-drawer-num').textContent = `NGĂN #${d.id}`;
+
+      const topicBadge = document.getElementById('modal-topic-badge');
+      topicBadge.textContent = t.name;
+      topicBadge.style.backgroundColor = t.color;
+      topicBadge.style.color = t.textColor;
+
+      const locBadge = document.getElementById('modal-location-badge');
+      if (d.location) {
+        document.getElementById('modal-location-text').textContent = d.location;
+        locBadge.classList.remove('hidden');
+      } else {
+        locBadge.classList.add('hidden');
+      }
+
+      document.getElementById('modal-title').textContent = d.title;
+
+      const essayView = document.getElementById('modal-essay-view');
+      const emptyView = document.getElementById('modal-empty-view');
+
+      if (d.isPopulated) {
+        essayView.classList.remove('hidden');
+        emptyView.classList.add('hidden');
+
+        // Key Stat Callout
+        const statBox = document.getElementById('modal-stat-callout');
+        if (d.keyStat) {
+          document.getElementById('modal-key-stat').textContent = d.keyStat;
+          statBox.classList.remove('hidden');
+        } else {
+          statBox.classList.add('hidden');
+        }
+
+        // Essay paragraphs
+        document.getElementById('modal-essay-body').innerHTML = (d.paragraphs || [])
+          .map(p => `<p>${highlightStats(p)}</p>`)
+          .join('');
+
+        // Psychological Analysis Box (if available, especially for Crime drawers)
+        const psychBox = document.getElementById('modal-psych-box');
+        if (d.psychologyAnalysis && d.psychologyAnalysis.trim()) {
+          document.getElementById('modal-psych-body').innerHTML = highlightStats(d.psychologyAnalysis);
+          psychBox.classList.remove('hidden');
+        } else {
+          psychBox.classList.add('hidden');
+        }
+
+        // References
+        const refBox = document.getElementById('modal-references-box');
+        if (d.references && d.references.length) {
+          refBox.classList.remove('hidden');
+          document.getElementById('modal-references-list').innerHTML = d.references
+            .map(r => `<li>${escapeHtml(r)}</li>`)
+            .join('');
+        } else {
+          refBox.classList.add('hidden');
+        }
+
+        document.getElementById('modal-notes').value = state.notes[id] || '';
+      } else {
+        essayView.classList.add('hidden');
+        emptyView.classList.remove('hidden');
+      }
+
+      updateModalButtons();
+
+      // Start deep reading timer
+      clearInterval(readingTimerInterval);
+      readingSeconds = 0;
+      document.getElementById('modal-timer').textContent = '00:00';
+      readingTimerInterval = setInterval(() => {
+        readingSeconds++;
+        const m = String(Math.floor(readingSeconds / 60)).padStart(2, '0');
+        const s = String(readingSeconds % 60).padStart(2, '0');
+        document.getElementById('modal-timer').textContent = `${m}:${s}`;
+      }, 1000);
+
+      const modal = document.getElementById('drawer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeDrawerModal() {
+      clearInterval(readingTimerInterval);
+      const modal = document.getElementById('drawer-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      currentModalDrawerId = null;
+    }
+
+    function updateModalButtons() {
+      if (!currentModalDrawerId) return;
+      const isLiked = state.likedIds.includes(currentModalDrawerId);
+      const isRead = state.readIds.includes(currentModalDrawerId);
+
+      const likeBtn = document.getElementById('modal-like-btn');
+      const likeText = document.getElementById('modal-like-text');
+      if (isLiked) {
+        likeBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-500/40 bg-rose-500/20 text-rose-300 transition text-xs font-medium';
+        likeText.textContent = 'Đã thích';
+      } else {
+        likeBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5 text-[#b8a99a] transition text-xs font-medium';
+        likeText.textContent = 'Thích';
+      }
+
+      const readBtn = document.getElementById('modal-read-btn');
+      const readText = document.getElementById('modal-read-text');
+      if (isRead) {
+        readBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/20 text-emerald-300 transition text-xs font-medium';
+        readText.textContent = 'Đã đọc';
+      } else {
+        readBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5 text-[#b8a99a] transition text-xs font-medium';
+        readText.textContent = 'Đánh dấu đã đọc';
+      }
+    }
+
+    function toggleLikeCurrent() {
+      if (!currentModalDrawerId) return;
+      const idx = state.likedIds.indexOf(currentModalDrawerId);
+      if (idx > -1) state.likedIds.splice(idx, 1);
+      else state.likedIds.push(currentModalDrawerId);
+      saveState();
+      updateModalButtons();
+      renderCabinet();
+    }
+
+    function toggleReadCurrent() {
+      if (!currentModalDrawerId) return;
+      const idx = state.readIds.indexOf(currentModalDrawerId);
+      if (idx > -1) state.readIds.splice(idx, 1);
+      else state.readIds.push(currentModalDrawerId);
+      saveState();
+      updateModalButtons();
+      renderAll();
+    }
+
+    function copyReferences() {
+      if (!currentModalDrawerId) return;
+      const d = getDrawerData(currentModalDrawerId);
+      if (!d.references || !d.references.length) return;
+      const text = d.references.join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép tài liệu tham khảo!');
+      } catch (e) {
+        showToast('Không thể sao chép tự động.');
+      }
+      ta.remove();
+    }
+
+    function navigateDrawer(delta) {
+      if (!currentModalDrawerId) return;
+      const targetId = currentModalDrawerId + delta;
+      if (targetId < 1 || targetId > 300) return;
+
+      const isRead = state.readIds.includes(targetId);
+      const nextId = getNextWaitingId();
+      if (!isRead && !state.unlockAll && targetId !== nextId) {
+        showToast(`Ngăn #${targetId} đang khoá. Hãy bật "Mở khoá cả tủ" để xem tự do.`);
+        return;
+      }
+      if (!isRead && targetId === nextId) {
+        state.readIds.push(targetId);
+        saveState();
+        renderAll();
+      }
+      openDrawerModal(targetId);
+    }
+
+    document.getElementById('modal-notes').addEventListener('input', (e) => {
+      if (!currentModalDrawerId) return;
+      state.notes[currentModalDrawerId] = e.target.value;
+      saveState();
+      const status = document.getElementById('note-save-status');
+      status.textContent = 'Đã lưu ✓';
+      setTimeout(() => { status.textContent = 'Tự động lưu'; }, 1200);
+    });
+
+    // =========================================================================
+    // 8. IMPORT / WRITE NEW RESEARCH DRAWER MODAL
+    // =========================================================================
+    function populateTopicSelect() {
+      document.getElementById('imp-topic').innerHTML = TOPICS
+        .map(t => `<option value="${t.id}">${t.name}</option>`)
+        .join('');
+    }
+
+    function editCurrentDrawer() {
+      if (currentModalDrawerId) openImportModal(currentModalDrawerId);
+    }
+
+    function openImportModal(prefillId) {
+      populateTopicSelect();
+      switchImportTab('form');
+
+      // Find first empty drawer if no ID provided
+      let targetId = prefillId;
+      if (!targetId) {
+        for (let i = 33; i <= 300; i++) {
+          if (!getDrawerData(i).isPopulated) { targetId = i; break; }
+        }
+        if (!targetId) targetId = 33;
+      }
+
+      const existing = getDrawerData(targetId);
+      document.getElementById('imp-id').value = targetId;
+      document.getElementById('imp-topic').value = existing.topicId;
+      document.getElementById('imp-title').value = existing.isPopulated ? existing.title : '';
+      document.getElementById('imp-location').value = existing.location || '';
+      document.getElementById('imp-stat').value = existing.keyStat || '';
+      document.getElementById('imp-body').value = (existing.paragraphs || []).join('\n\n');
+      document.getElementById('imp-psych').value = existing.psychologyAnalysis || '';
+      document.getElementById('imp-refs').value = (existing.references || []).join('\n');
+
+      const m = document.getElementById('import-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeImportModal() {
+      const m = document.getElementById('import-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function switchImportTab(tab) {
+      const formEl = document.getElementById('manual-import-form');
+      const jsonEl = document.getElementById('json-import-panel');
+      const btnForm = document.getElementById('import-tab-form');
+      const btnJson = document.getElementById('import-tab-json');
+
+      if (tab === 'form') {
+        formEl.classList.remove('hidden');
+        jsonEl.classList.add('hidden');
+        btnForm.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/40 transition';
+        btnJson.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-[#b8a99a] border border-white/10 hover:text-cream transition';
+      } else {
+        formEl.classList.add('hidden');
+        jsonEl.classList.remove('hidden');
+        btnJson.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/40 transition';
+        btnForm.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-[#b8a99a] border border-white/10 hover:text-cream transition';
+      }
+    }
+
+    document.getElementById('manual-import-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = parseInt(document.getElementById('imp-id').value, 10);
+      if (isNaN(id) || id < 1 || id > 300) {
+        showToast('Số ngăn phải nằm trong khoảng 1 đến 300.');
+        return;
+      }
+
+      const topicId = document.getElementById('imp-topic').value;
+      const title = document.getElementById('imp-title').value.trim();
+      const location = document.getElementById('imp-location').value.trim() || null;
+      const keyStat = document.getElementById('imp-stat').value.trim();
+      const paragraphs = document.getElementById('imp-body').value
+        .split(/\n\s*\n/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      const psychologyAnalysis = document.getElementById('imp-psych').value.trim();
+      const references = document.getElementById('imp-refs').value
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      state.customDrawers[id] = { id, topicId, title, location, keyStat, paragraphs, psychologyAnalysis, references };
+      if (!state.readIds.includes(id)) state.readIds.push(id);
+      saveState();
+      closeImportModal();
+      renderAll();
+      if (currentModalDrawerId === id) openDrawerModal(id);
+      showToast(`Đã lưu bài nghiên cứu vào Ngăn #${id}!`);
+    });
+
+    function executeJsonImport() {
+      const raw = document.getElementById('imp-json-text').value.trim();
+      if (!raw) return;
+      // Alias mapping so both Vietnamese slugs and internal IDs work seamlessly
+      const CATEGORY_ALIASES = {
+        'luat-hoc': 'law',
+        'chinh-tri': 'geopolitics',
+        'toi-pham': 'crime',
+        'cong-nghe': 'tech',
+        'y-khoa': 'health',
+        'hanh-vi': 'behavior',
+        'giao-duc': 'education',
+        'kinh-te': 'economy',
+        'lich-su': 'history',
+        'du-lich': 'travel',
+        'dao-duc': 'ethics'
+      };
+      try {
+        const parsed = JSON.parse(raw);
+        const list = Array.isArray(parsed) ? parsed : [parsed];
+        let count = 0;
+        list.forEach(item => {
+          const id = parseInt(item.id, 10);
+          // Accept BOTH paragraphs (array) AND content (string)
+          let paras = [];
+          if (Array.isArray(item.paragraphs) && item.paragraphs.length) {
+            paras = item.paragraphs.map(String);
+          } else if (typeof item.content === 'string' && item.content.trim()) {
+            paras = item.content.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+          }
+
+          if (id >= 1 && id <= 300 && item.title && paras.length) {
+            const rawTopic = item.topicId || item.category || 'behavior';
+            const mappedTopic = CATEGORY_ALIASES[rawTopic] || rawTopic;
+            const validTopic = TOPIC_MAP[mappedTopic] ? mappedTopic : 'behavior';
+            state.customDrawers[id] = {
+              id,
+              topicId: validTopic,
+              title: String(item.title),
+              location: item.location ? String(item.location) : null,
+              keyStat: item.keyStat ? String(item.keyStat) : (item.keyStats ? String(item.keyStats) : ''),
+              paragraphs: paras,
+              psychologyAnalysis: item.psychologyAnalysis ? String(item.psychologyAnalysis) : '',
+              references: Array.isArray(item.references) ? item.references.map(String) : []
+            };
+            count++;
+          }
+        });
+        if (count === 0) {
+          showToast('JSON không hợp lệ hoặc thiếu trường id, title, paragraphs/content.');
+          return;
+        }
+        saveState();
+        document.getElementById('imp-json-text').value = '';
+        closeImportModal();
+        renderAll();
+        showToast(`Đã nạp thành công ${count} ngăn nghiên cứu mới!`);
+      } catch (e) {
+        showToast('Lỗi cú pháp JSON. Vui lòng kiểm tra lại dấu ngoặc và dấu phẩy.');
+      }
+    }
+
+    // Reset Confirm Modal
+    function openResetConfirm() {
+      const m = document.getElementById('confirm-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetConfirm() {
+      const m = document.getElementById('confirm-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function executeReset() {
+      state = getDefaultState();
+      activeFilter = 'all';
+      activeLocation = null;
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      saveState();
+      closeResetConfirm();
+      renderAll();
+      showToast('Đã đặt lại Tủ 300 Ngăn về trạng thái mặc định.');
+    }
+
+    // Keyboard & Backdrop Events
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('import-modal').classList.contains('hidden')) closeImportModal();
+        else if (currentModalDrawerId !== null) closeDrawerModal();
+      }
+    });
+
+    document.getElementById('drawer-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'drawer-modal') closeDrawerModal();
+    });
+
+    // Security helpers
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    function renderAll() {
+      renderHeaderAndProgress();
+      renderFilterPills();
+      renderLocationBar();
+      renderCabinet();
+      renderTopicPosters();
+      lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
